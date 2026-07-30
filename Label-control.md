@@ -6,9 +6,25 @@ available positions around them. The controls below let you decide which
 labels are eligible, how long they may be, and how much space the layout may
 use.
 
+## Setup
+
+```r
+library(ggplasmidZY)
+
+annotation <- read_plasmid_annotation(
+  gbk = system.file("extdata", "pSGNDM_5.gbk", package = "ggplasmidZY")
+)
+fasta <- read_plasmid_fasta(
+  system.file("extdata", "pSGNDM_5.fasta", package = "ggplasmidZY")
+)
+```
+
 ## Reference figures
 
 The same public pSGNDM-5 data are used in all three figures:
+
+All three reference figures use `palette = "npg"`; palette selection is
+separate from label placement.
 
 ![Circular label placement](images/pSGNDM-5-circular.png)
 

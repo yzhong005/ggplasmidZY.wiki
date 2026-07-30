@@ -19,6 +19,7 @@ p_linear <- ggplasmid(
   fasta = fasta_data,
   name = "pSGNDM-5",
   layout = "linear",
+  palette = "npg",
   plot_line_num = 4,
   max_labels = 36,
   linear_label_wrap_width = 18,
@@ -47,6 +48,7 @@ p_linear_45 <- ggplasmid(
   fasta = fasta_data,
   name = "pSGNDM-5",
   layout = "linear",
+  palette = "npg",
   plot_line_num = 4,
   max_labels = 36,
   linear_label_wrap_width = 18,
@@ -90,6 +92,7 @@ p_linear_tuned <- ggplasmid(
   fasta = fasta_data,
   name = "pSGNDM-5",
   layout = "linear",
+  palette = "npg",
   plot_line_num = 5,                    # more genome lines
   max_labels = 48,                      # allow more labels
   linear_label_wrap_width = 14,         # shorter label lines

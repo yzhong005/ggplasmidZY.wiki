@@ -4,6 +4,49 @@
 label colors, GC-track height, and legend placement can all be changed through
 arguments to `ggplasmid()`.
 
+## Setup
+
+```r
+library(ggplasmidZY)
+
+annotation <- read_plasmid_annotation(
+  gbk = system.file("extdata", "pSGNDM_5.gbk", package = "ggplasmidZY")
+)
+fasta <- read_plasmid_fasta(
+  system.file("extdata", "pSGNDM_5.fasta", package = "ggplasmidZY")
+)
+```
+
+## Choose a palette
+
+`palette` controls the colors assigned across all feature categories. The
+available choices are:
+
+```r
+"default"  # ggplasmid's scheme-specific defaults
+"npg"      # ggsci Nature Publishing Group palette
+"aaas"     # ggsci AAAS palette
+"lancet"   # ggsci Lancet palette
+"jco"      # ggsci Journal of Clinical Oncology palette
+"ucscgb"   # ggsci UCSC Genome Browser palette
+"d3"       # ggsci D3 palette
+"igv"      # ggsci IGV palette
+```
+
+For example, the public demo figures use:
+
+```r
+ggplasmid(
+  annotation = annotation,
+  fasta = fasta,
+  name = "pSGNDM-5",
+  palette = "npg"
+)
+```
+
+The `ggsci` package must be installed for the named `ggsci` palettes. GC
+content and GC-skew colors remain fixed so those tracks keep their meaning.
+
 ## Category palettes
 
 Use a built-in palette or provide selected category overrides:
@@ -22,7 +65,9 @@ p + gene_highlight(
 )
 ```
 
-Available category names can be inspected with:
+`ggplasmid_colors()` returns the package's default category-to-color mapping.
+It is useful for inspecting valid category names; users do not need to call it
+to choose a palette.
 
 ```r
 ggplasmid_colors("plasmid")
