@@ -28,7 +28,7 @@ For development checks, use:
 
 ```r
 install.packages("devtools")
-devtools::check(args = "--as-cran")
+devtools::check()
 ```
 
 ## Input formats

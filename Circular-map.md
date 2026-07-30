@@ -1,45 +1,98 @@
 # Circular maps
 
-The package includes a public pSGNDM-5 example plasmid:
+Circular maps are the default layout for plasmids and circular phage genomes.
+The public pSGNDM-5 reference figure below shows gene arrows, GC content, GC
+skew, a bp ruler, category colors, and an external label layer.
+
+![pSGNDM-5 circular map](images/pSGNDM-5-circular.png)
+
+## Reproduce the demo
 
 ```r
 library(ggplasmidZY)
 
-gbk_file <- system.file("extdata", "pSGNDM_5.gbk", package = "ggplasmidZY")
-fasta_file <- system.file("extdata", "pSGNDM_5.fasta", package = "ggplasmidZY")
+annotation <- read_plasmid_annotation(
+  gbk = system.file("extdata", "pSGNDM_5.gbk", package = "ggplasmidZY")
+)
+fasta <- read_plasmid_fasta(
+  system.file("extdata", "pSGNDM_5.fasta", package = "ggplasmidZY")
+)
 
-gbk_data <- read_gbk(gbk_file)
-fasta_data <- read_fasta(fasta_file)
-
-p <- ggplasmid(
-  annotation = gbk_data,
-  fasta = fasta_data,
+p_circular <- ggplasmid(
+  annotation = annotation,
+  fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
   label_exclude_categories = "Other functions",
-  max_labels = Inf,
+  max_labels = 24,
   label_wrap_width = 16,
+  label_text_size = 3.0,
   label_text_colour = "category",
-  label_line_colour = "grey70",
+  label_line_colour = "category",
   inner_radius = 0.30,
   legend_position = "right"
 )
 
-p
+p_circular
 ```
 
-Important circular-map controls:
+## Main circular controls
 
-- `inner_radius` controls the size of the center hole.
-- `gc_content_radius` and `gc_skew_radius` control the positions of the GC
-  tracks.
-- `label_text_colour = "category"` colors labels by feature category.
-- `label_unknown = TRUE` includes labels for unknown or hypothetical genes.
-- `max_labels` limits labels without removing gene arrows.
-- `label_adjust()` provides a manual adjustment for a particularly crowded
-  label.
-- `legend_position = "right"` places legends beside the map; use
-  `gc_legend_columns = 1` for a compact vertical GC legend.
+- `inner_radius` controls the size of the center hole. A smaller value leaves
+  more room for the inner tracks and a larger value creates a more open center.
+- `gc_skew_radius` and `gc_content_radius` set the ring positions.
+- `gc_skew_height` and `gc_content_height` set track amplitude.
+- `gc_content_linewidth` changes the visible GC-content line thickness.
+- `label_anchor_radius` sets the starting distance of outside labels.
+- `label_line_length` sets the radial connector length.
+- `label_text_colour = "category"` colors label text by feature category.
+- `label_line_colour = "category"` colors connector lines by category.
+- `legend_position = "right"` gives the map more vertical room; use
+  `legend_position = "bottom"` for a compact wide layout.
 
-The returned object is a normal `ggplot` object, so it can be extended with
-additional themes, titles, and scales.
+For more label-specific controls, see [Label control](Label-control).
+For palettes, GC-track tuning, and output dimensions, see
+[Styling](Styling).
+
+## Changing the visual balance
+
+This version puts stronger GC tracks farther from the center and gives the
+content line more weight:
+
+```r
+p_circular_gc <- ggplasmid(
+  annotation = annotation,
+  fasta = fasta,
+  name = "pSGNDM-5",
+  layout = "circular",
+  gc_skew_radius = 0.82,
+  gc_skew_height = 0.14,
+  gc_content_radius = 0.70,
+  gc_content_height = 0.06,
+  gc_content_linewidth = 0.45,
+  legend_position = "right"
+)
+
+p_circular_gc
+```
+
+Keep the ring values inside the available plot area. When a plot feels
+compressed, first reduce `inner_radius`, move the legend to the right, or save
+the plot at a wider output size.
+
+## Phage maps
+
+Use the phage wrapper when the annotation categories follow a phage
+classification scheme:
+
+```r
+plot_phage_map(
+  gbk = "phage.gbk",
+  layout = "circular",
+  phage_topology = "linear"
+)
+```
+
+`phage_topology = "linear"` adds a terminal boundary marker to a circular map;
+it does not switch the map to the multi-line linear layout. Use
+`layout = "linear"` for that layout.

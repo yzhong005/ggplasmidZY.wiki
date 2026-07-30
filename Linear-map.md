@@ -188,3 +188,7 @@ ggplasmid(
   label_adjust = adjustments
 )
 ```
+
+For label filtering, wrapping, manual movement, and omitted-label diagnostics,
+see [Label control](Label-control). For GC-track thickness, colors, legends,
+fonts, and output dimensions, see [Styling](Styling).
