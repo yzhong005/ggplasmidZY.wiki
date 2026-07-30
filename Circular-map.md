@@ -23,7 +23,7 @@ p_circular <- ggplasmid(
   fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
-  palette = "default",
+  palette = "npg",
   label_exclude_categories = "Other functions",
   max_labels = 24,
   label_wrap_width = 16,
