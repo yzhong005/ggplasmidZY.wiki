@@ -1,17 +1,20 @@
 # Linear maps
 
 Use `layout = "linear"` to draw the genome across a user-defined number of
-lines. `plot_line_num` is the most direct way to set the number of lines.
+lines. `plot_line_num` is the most direct way to set the number of lines. The
+package includes two four-line pSGNDM-5 demos: one with the default vertical
+connector direction and one with diagonal connectors.
 
 ```r
 library(ggplasmidZY)
 
 gbk_file <- system.file("extdata", "pSGNDM_5.gbk", package = "ggplasmidZY")
 fasta_file <- system.file("extdata", "pSGNDM_5.fasta", package = "ggplasmidZY")
-gbk_data <- read_gbk(gbk_file)
-fasta_data <- read_fasta(fasta_file)
+gbk_data <- read_plasmid_annotation(gbk = gbk_file)
+fasta_data <- read_plasmid_fasta(fasta_file)
 
-p <- ggplasmid(
+# Demo 1: default vertical connector direction (90 degrees).
+p_linear <- ggplasmid(
   annotation = gbk_data,
   fasta = fasta_data,
   name = "pSGNDM-5",
@@ -22,14 +25,36 @@ p <- ggplasmid(
   linear_label_max_lines = 2,
   linear_row_spacing = 4.0,
   linear_label_allow_gene_line_crossing = FALSE,
-  label_line_angle = 90,
   label_text_angle = 0,
   label_text_colour = "category",
   label_line_colour = "category",
   legend_position = "right"
 )
 
-p
+p_linear
+```
+
+```r
+# Demo 2: diagonal connector lines at 45 degrees.
+p_linear_45 <- ggplasmid(
+  annotation = gbk_data,
+  fasta = fasta_data,
+  name = "pSGNDM-5",
+  layout = "linear",
+  plot_line_num = 4,
+  max_labels = 36,
+  linear_label_wrap_width = 18,
+  linear_label_max_lines = 2,
+  linear_row_spacing = 4.0,
+  linear_label_allow_gene_line_crossing = FALSE,
+  label_line_angle = 45,
+  label_text_angle = 0,
+  label_text_colour = "category",
+  label_line_colour = "category",
+  legend_position = "right"
+)
+
+p_linear_45
 ```
 
 ## Label placement
