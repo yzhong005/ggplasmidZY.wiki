@@ -1,10 +1,8 @@
 # Circular maps
 
 Circular maps are the default layout for plasmids and circular phage genomes.
-The public pSGNDM-5 reference figure below shows gene arrows, GC content, GC
-skew, a bp ruler, category colors, and an external label layer.
-
-![pSGNDM-5 circular map](images/pSGNDM-5-circular.png)
+The public pSGNDM-5 reference figure shows gene arrows, GC content, GC skew, a
+bp ruler, category colors, and an external label layer.
 
 ## Reproduce the demo
 
@@ -27,7 +25,9 @@ p_circular <- ggplasmid(
   label_exclude_categories = "Other functions",
   max_labels = 24,
   label_wrap_width = 16,
-  label_text_size = 3.0,
+  label_text_size = 4.0,
+  label_linewidth = 0.55,
+  label_line_linetype = "solid",
   label_text_colour = "category",
   label_line_colour = "category",
   inner_radius = 0.30,
@@ -36,6 +36,8 @@ p_circular <- ggplasmid(
 
 p_circular
 ```
+
+![pSGNDM-5 circular map](images/pSGNDM-5-circular-detail-bold.png)
 
 ## Main circular controls
 
