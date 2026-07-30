@@ -39,7 +39,7 @@ p_linear <- ggplasmid(
 p_linear
 ```
 
-![pSGNDM-5 four-line linear map with default connector direction](images/pSGNDM-5-linear-default.png)
+![pSGNDM-5 four-line linear map with default connector direction](images/pSGNDM-5-linear-default-safe.png)
 
 ```r
 # Demo 2: diagonal connector lines at 45 degrees.
@@ -69,7 +69,7 @@ p_linear_45 <- ggplasmid(
 p_linear_45
 ```
 
-![pSGNDM-5 four-line linear map with 45-degree connectors](images/pSGNDM-5-linear-45.png)
+![pSGNDM-5 four-line linear map with 45-degree connectors](images/pSGNDM-5-linear-45-safe.png)
 
 ## Compare and tune
 
@@ -123,7 +123,8 @@ selected label manually without changing the rest of the layout.
 Linear labels are tested row by row from left to right. Every label first tries
 the closest available position beside its gene. If that position overlaps an
 earlier label, the algorithm tries compact outer lanes. Labels are kept below
-the genome line above when `linear_label_allow_gene_line_crossing = FALSE`.
+the genome line and GC tracks above when
+`linear_label_allow_gene_line_crossing = FALSE`.
 Labels that cannot fit are omitted rather than being placed over another gene
 line.
 

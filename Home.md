@@ -90,7 +90,7 @@ p_linear <- ggplasmid(
 p_linear
 ```
 
-![pSGNDM-5 four-line linear map](images/pSGNDM-5-linear-default.png)
+![pSGNDM-5 four-line linear map](images/pSGNDM-5-linear-default-safe.png)
 
 This is the recommended first linear layout: four genome lines, horizontal
 text, and the default vertical connector direction.
@@ -123,7 +123,7 @@ p_linear_45 <- ggplasmid(
 p_linear_45
 ```
 
-![pSGNDM-5 four-line linear map with 45-degree connectors](images/pSGNDM-5-linear-45.png)
+![pSGNDM-5 four-line linear map with 45-degree connectors](images/pSGNDM-5-linear-45-safe.png)
 
 This uses the same data and label settings but adds
 `label_line_angle = 45`. The [Linear maps](Linear-map) page compares the two
