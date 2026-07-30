@@ -19,58 +19,45 @@ fasta <- read_plasmid_fasta(
 )
 ```
 
-## Reference figures
+## Reference demos
 
-The same public pSGNDM-5 data are used in all three figures:
-
-![Circular label placement](images/pSGNDM-5-circular.png)
-
-![Linear labels with default connector direction](images/pSGNDM-5-linear-default.png)
-
-![Linear labels with 45-degree connectors](images/pSGNDM-5-linear-45.png)
-
-The circular map uses radial outside lanes. The linear maps test labels from
-left to right within each genome line, starting close to the gene and moving a
-label outward only when an earlier label occupies the closer position.
+The [Circular maps](Circular-map) and [Linear maps](Linear-map) pages keep each
+displayed figure directly below the exact code that generated it. This page
+focuses on the label-specific controls used by those demos.
 
 ## Select which labels are shown
 
 These options affect labels, not the gene arrows:
 
 ```r
-# Show every eligible label.
-p_all <- ggplasmid(
-  annotation = annotation,
-  fasta = fasta,
-  name = "pSGNDM-5",
-  max_labels = Inf
-)
-
-# Keep only labels matching selected gene or product text.
-p_resistance <- ggplasmid(
-  annotation = annotation,
-  fasta = fasta,
-  name = "pSGNDM-5",
-  label_pattern = "NDM|CTX|OXA|TEM|Tra|Rep"
-)
-
-# Limit the number of labels and require a larger circular gap.
+# A compact circular label layer.
 p_compact <- ggplasmid(
   annotation = annotation,
   fasta = fasta,
   name = "pSGNDM-5",
-  max_labels = 20,
-  label_min_gap_deg = 8
+  layout = "circular",
+  palette = "npg",
+  label_exclude_categories = "Other functions",
+  max_labels = 12,
+  label_wrap_width = 13,
+  label_text_size = 3.0,
+  label_linewidth = 0.45,
+  label_line_linetype = "dashed",
+  label_text_colour = "category",
+  label_line_colour = "grey70",
+  inner_radius = 0.30,
+  legend_position = "right"
 )
 
-# Hide all labels while keeping the feature arrows.
-p_arrows_only <- ggplasmid(
-  annotation = annotation,
-  fasta = fasta,
-  name = "pSGNDM-5",
-  show_labels = FALSE
-)
+p_compact
 ```
+
+![pSGNDM-5 compact circular label layer](images/pSGNDM-5-circular-label-compact.png)
+
+Change one control at a time to compare the result: use `max_labels = Inf` to
+show every eligible label, `label_pattern = "NDM|CTX|OXA|TEM|Tra|Rep"` to keep
+matching labels, `label_min_gap_deg = 8` to require more angular space, or
+`show_labels = FALSE` to keep only the feature arrows.
 
 Unknown and hypothetical genes are not labeled by default. Use
 `label_unknown = TRUE` when those labels are useful. To remove one category
@@ -125,15 +112,17 @@ p_linear <- ggplasmid(
   fasta = fasta,
   name = "pSGNDM-5",
   layout = "linear",
+  palette = "default",
   plot_line_num = 4,
   max_labels = 36,
   linear_label_wrap_width = 18,
   linear_label_max_lines = 2,
   linear_row_spacing = 4.0,
-  linear_label_lane_step = 0.35,
-  linear_label_offset = 0.04,
   linear_label_allow_gene_line_crossing = FALSE,
-  label_text_angle = 0,
+  gc_skew_height = 0.28,
+  gc_content_height = 0.14,
+  gc_content_linewidth = 0.8,
+  gc_legend_columns = 1,
   label_text_colour = "category",
   label_line_colour = "category",
   legend_position = "right"
@@ -141,6 +130,8 @@ p_linear <- ggplasmid(
 
 plasmid_data(p_linear)$linear_label_summary
 ```
+
+![pSGNDM-5 linear label placement](images/pSGNDM-5-linear-default-safe.png)
 
 The most important linear controls are:
 

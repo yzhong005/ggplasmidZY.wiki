@@ -78,6 +78,7 @@ p_linear <- ggplasmid(
   linear_label_max_lines = 2,
   linear_row_spacing = 4.0,
   linear_label_allow_gene_line_crossing = FALSE,
+  label_text_angle = 0,
   gc_skew_height = 0.28,
   gc_content_height = 0.14,
   gc_content_linewidth = 0.8,
@@ -103,7 +104,7 @@ p_linear_45 <- ggplasmid(
   fasta = fasta,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "default",
+  palette = "aaas",
   plot_line_num = 4,
   max_labels = 36,
   linear_label_wrap_width = 18,
@@ -111,6 +112,7 @@ p_linear_45 <- ggplasmid(
   linear_row_spacing = 4.0,
   linear_label_allow_gene_line_crossing = FALSE,
   label_line_angle = 45,
+  label_text_size = 3.4,
   gc_skew_height = 0.28,
   gc_content_height = 0.14,
   gc_content_linewidth = 0.8,
@@ -123,12 +125,12 @@ p_linear_45 <- ggplasmid(
 p_linear_45
 ```
 
-![pSGNDM-5 four-line linear map with 45-degree connectors](images/pSGNDM-5-linear-45-safe.png)
+![pSGNDM-5 four-line linear map with 45-degree connectors](images/pSGNDM-5-linear-aaas-45.png)
 
-This uses the same data and label settings but adds
-`label_line_angle = 45`. The [Linear maps](Linear-map) page compares the two
-figures and shows how line count, label wrapping, row spacing, lane spacing,
-GC-track height, and text angle change the result.
+This uses the same data and four-line layout while also demonstrating the
+`aaas` palette and a smaller `label_text_size`. The [Linear maps](Linear-map)
+page compares the two figures and shows how line count, label wrapping, row
+spacing, lane spacing, GC-track height, and text angle change the result.
 
 ## Documentation map
 

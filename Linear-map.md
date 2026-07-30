@@ -48,7 +48,7 @@ p_linear_45 <- ggplasmid(
   fasta = fasta_data,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "default",
+  palette = "aaas",
   plot_line_num = 4,
   max_labels = 36,
   linear_label_wrap_width = 18,
@@ -57,6 +57,7 @@ p_linear_45 <- ggplasmid(
   linear_label_allow_gene_line_crossing = FALSE,
   label_line_angle = 45,
   label_text_angle = 0,
+  label_text_size = 3.4,
   gc_skew_height = 0.28,
   gc_content_height = 0.14,
   gc_content_linewidth = 0.8,
@@ -69,17 +70,19 @@ p_linear_45 <- ggplasmid(
 p_linear_45
 ```
 
-![pSGNDM-5 four-line linear map with 45-degree connectors](images/pSGNDM-5-linear-45-safe.png)
+![pSGNDM-5 four-line linear map with 45-degree connectors](images/pSGNDM-5-linear-aaas-45.png)
 
 ## Compare and tune
 
-The two figures use the same genome, four-line layout, labels, and GC-track
-settings. The only layout difference is the connector direction:
+The two figures use the same genome, four-line layout, and GC-track settings.
+The second example also changes the palette and label size so the visual effect
+of those controls is visible:
 
 - The first demo omits `label_line_angle`, so the default vertical direction is
   used.
-- The second demo sets `label_line_angle = 45`, producing diagonal connectors
-  while `label_text_angle = 0` keeps the text horizontal.
+- The second demo uses `palette = "aaas"`, `label_text_size = 3.4`, and
+  `label_line_angle = 45`, producing diagonal connectors while
+  `label_text_angle = 0` keeps the text horizontal.
 - `gc_skew_height = 0.28` and `gc_content_height = 0.14` make the GC tracks
   easier to see than the compact defaults. `gc_content_linewidth = 0.8` makes
   the content line thicker.
@@ -92,7 +95,7 @@ p_linear_tuned <- ggplasmid(
   fasta = fasta_data,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "npg",
+  palette = "jco",
   plot_line_num = 5,                    # more genome lines
   max_labels = 48,                      # allow more labels
   linear_label_wrap_width = 14,         # shorter label lines
@@ -103,16 +106,21 @@ p_linear_tuned <- ggplasmid(
   linear_label_allow_gene_line_crossing = FALSE,
   label_line_angle = 45,
   label_text_angle = 0,
+  label_text_size = 3.2,
   gc_skew_height = 0.22,
   gc_content_height = 0.10,
   gc_content_linewidth = 0.7,
   label_text_colour = "category",
   label_line_colour = "category",
-  legend_position = "right"
+  legend_position = "bottom",
+  legend_columns = 4,
+  gc_legend_columns = 4
 )
 
 p_linear_tuned
 ```
+
+![pSGNDM-5 five-line linear map with a bottom legend](images/pSGNDM-5-linear-jco-five-line.png)
 
 Use `plasmid_data(p_linear_tuned)$linear_label_summary` to see how many labels
 were placed and which labels were omitted. `label_adjust()` can then move one

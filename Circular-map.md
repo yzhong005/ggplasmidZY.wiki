@@ -68,7 +68,10 @@ p_circular_gc <- ggplasmid(
   fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
-  palette = "npg",
+  palette = "d3",
+  max_labels = 20,
+  label_wrap_width = 15,
+  label_text_size = 3.5,
   gc_skew_radius = 0.82,
   gc_skew_height = 0.14,
   gc_content_radius = 0.70,
@@ -79,6 +82,41 @@ p_circular_gc <- ggplasmid(
 
 p_circular_gc
 ```
+
+![pSGNDM-5 circular map with adjusted GC tracks](images/pSGNDM-5-circular-d3-gc.png)
+
+The same controls can also create a compact bottom-legend version. This
+example changes the palette, label count, label size, inner radius, connector
+style, and legend position together:
+
+```r
+p_circular_bottom <- ggplasmid(
+  annotation = annotation,
+  fasta = fasta,
+  name = "pSGNDM-5",
+  layout = "circular",
+  palette = "lancet",
+  label_exclude_categories = "Other functions",
+  max_labels = 16,
+  label_wrap_width = 14,
+  label_text_size = 3.3,
+  label_linewidth = 0.45,
+  label_line_linetype = "dashed",
+  label_text_colour = "category",
+  label_line_colour = "grey70",
+  inner_radius = 0.24,
+  gc_skew_radius = 0.82,
+  gc_content_radius = 0.70,
+  gc_content_linewidth = 0.45,
+  legend_position = "bottom",
+  legend_columns = 3,
+  gc_legend_columns = 3
+)
+
+p_circular_bottom
+```
+
+![pSGNDM-5 compact circular map with a bottom legend](images/pSGNDM-5-circular-lancet-bottom.png)
 
 Keep the ring values inside the available plot area. When a plot feels
 compressed, first reduce `inner_radius`, move the legend to the right, or save

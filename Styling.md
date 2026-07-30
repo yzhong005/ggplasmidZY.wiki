@@ -33,37 +33,68 @@ available choices are:
 "igv"      # ggsci IGV palette
 ```
 
-For example, choose a named `ggsci` palette:
+For example, this circular map uses the `lancet` palette, smaller labels, and
+a bottom legend:
 
 ```r
-ggplasmid(
+p_palette <- ggplasmid(
   annotation = annotation,
   fasta = fasta,
   name = "pSGNDM-5",
-  palette = "npg"
+  layout = "circular",
+  palette = "lancet",
+  label_exclude_categories = "Other functions",
+  max_labels = 16,
+  label_wrap_width = 14,
+  label_text_size = 3.3,
+  label_linewidth = 0.45,
+  label_line_linetype = "dashed",
+  label_text_colour = "category",
+  label_line_colour = "grey70",
+  inner_radius = 0.24,
+  gc_skew_radius = 0.82,
+  gc_content_radius = 0.70,
+  gc_content_linewidth = 0.45,
+  legend_position = "bottom",
+  legend_columns = 3,
+  gc_legend_columns = 3
 )
+
+p_palette
 ```
+
+![pSGNDM-5 Lancet palette with a bottom legend](images/pSGNDM-5-circular-lancet-bottom.png)
 
 The `ggsci` package must be installed for the named `ggsci` palettes. GC
 content and GC-skew colors remain fixed so those tracks keep their meaning.
 
 ## Category palettes
 
-Use a built-in palette or provide selected category overrides:
+Use a built-in palette or provide selected category overrides. The following
+figure changes only three feature categories:
 
 ```r
-p <- ggplasmid(
+p_custom <- ggplasmid(
   annotation = annotation,
   fasta = fasta,
   name = "pSGNDM-5",
-  palette = "npg"
+  layout = "circular",
+  palette = "default",
+  max_labels = 20,
+  label_text_size = 3.5,
+  label_exclude_categories = "Other functions",
+  gene_highlight = gene_highlight(
+    "Antimicrobial resistance" = "#E41A1C",
+    "Replication" = "#377EB8",
+    "Mobile element" = "#4DAF4A"
+  ),
+  legend_position = "right"
 )
 
-p + gene_highlight(
-  "Antimicrobial resistance" = "#B2182B",
-  "Replication" = "#2166AC"
-)
+p_custom
 ```
+
+![pSGNDM-5 with selected category colors](images/pSGNDM-5-custom-colors.png)
 
 `ggplasmid_colors()` returns the package's default category-to-color mapping.
 It is useful for inspecting valid category names; users do not need to call it
@@ -74,7 +105,8 @@ ggplasmid_colors("plasmid")
 ggplasmid_colors("phage")
 ```
 
-You can also supply a data frame:
+You can also supply a data frame when colors are easier to maintain outside the
+plot call:
 
 ```r
 my_colors <- data.frame(
@@ -82,30 +114,46 @@ my_colors <- data.frame(
   color = c("#B2182B", "#2166AC")
 )
 
-ggplasmid(
+p_custom_table <- ggplasmid(
   annotation = annotation,
   fasta = fasta,
   name = "pSGNDM-5",
   gene_highlight = gene_highlight(my_colors)
 )
+
+p_custom_table
 ```
 
 ## Label and arrow appearance
 
 ```r
-ggplasmid(
+p_label_style <- ggplasmid(
   annotation = annotation,
   fasta = fasta,
   name = "pSGNDM-5",
-  gene_border_linewidth = 0.35,     # gene arrow outline
-  gene_arrow_head_fraction = 0.45,  # arrow-head size
-  label_text_size = 3.4,            # label font size
-  label_text_colour = "category",   # category or a fixed color
-  label_line_colour = "grey70",     # leader line color
-  label_line_linetype = "dashed",   # leader line style
+  layout = "linear",
+  plot_line_num = 4,
+  max_labels = 24,
+  linear_label_wrap_width = 16,
+  linear_label_max_lines = 2,
+  linear_row_spacing = 4.0,
+  label_text_size = 3.2,
+  gene_border_linewidth = 0.45,     # gene arrow outline
+  gene_arrow_head_fraction = 0.35,  # arrow-head size
+  label_text_colour = "black",     # fixed label color
+  label_line_colour = "grey60",    # leader line color
+  label_line_linetype = "dashed",  # leader line style
+  gc_skew_height = 0.24,
+  gc_content_height = 0.12,
+  gc_content_linewidth = 0.8,
+  legend_position = "right",
   font_family = "sans"
 )
+
+p_label_style
 ```
+
+![pSGNDM-5 label and arrow styling](images/pSGNDM-5-linear-label-style.png)
 
 ## GC content and GC skew
 
@@ -119,16 +167,23 @@ p_linear_gc <- ggplasmid(
   fasta = fasta,
   name = "pSGNDM-5",
   layout = "linear",
+  palette = "igv",
   plot_line_num = 4,
-  gc_skew_height = 0.28,       # taller positive/negative skew bars
-  gc_content_height = 0.14,    # taller GC-content line
-  gc_content_linewidth = 0.8,  # thicker content line
+  max_labels = 30,
+  label_text_size = 3.5,
+  gc_skew_height = 0.34,       # taller positive/negative skew bars
+  gc_content_height = 0.18,    # taller GC-content line
+  gc_content_linewidth = 1.0,  # thicker content line
   gc_legend_columns = 1,
+  label_text_colour = "category",
+  label_line_colour = "grey70",
   legend_position = "right"
 )
 
 p_linear_gc
 ```
+
+![pSGNDM-5 with emphasized GC tracks](images/pSGNDM-5-linear-igv-gc.png)
 
 The compact defaults are useful when the map is crowded. Increase these values
 when the GC tracks are difficult to see, as in the README linear figure.
@@ -136,45 +191,90 @@ when the GC tracks are difficult to see, as in the README linear figure.
 For circular maps, the corresponding controls are:
 
 ```r
-ggplasmid(
+p_circular_gc <- ggplasmid(
   annotation = annotation,
   fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
-  gc_skew_radius = 0.78,
-  gc_skew_height = 0.10,
-  gc_content_radius = 0.67,
-  gc_content_height = 0.045,
-  gc_content_linewidth = 0.28
+  palette = "d3",
+  max_labels = 20,
+  label_wrap_width = 15,
+  label_text_size = 3.5,
+  gc_skew_radius = 0.82,
+  gc_skew_height = 0.14,
+  gc_content_radius = 0.70,
+  gc_content_height = 0.06,
+  gc_content_linewidth = 0.45,
+  legend_position = "right"
 )
+
+p_circular_gc
 ```
+
+![pSGNDM-5 circular map with adjusted GC tracks](images/pSGNDM-5-circular-d3-gc.png)
 
 ## Legends and output space
 
-Use a right-side legend for a wide linear map and a bottom legend for a compact
-circular map:
+Use a right-side legend for a wide linear map:
 
 ```r
-ggplasmid(
+p_right_legend <- ggplasmid(
   annotation = annotation,
   fasta = fasta,
   name = "pSGNDM-5",
   layout = "linear",
-  legend_position = "right",
-  legend_columns = 1,
-  gc_legend_columns = 1
+  palette = "default",
+  plot_line_num = 4,
+  max_labels = 36,
+  linear_label_wrap_width = 18,
+  linear_label_max_lines = 2,
+  linear_row_spacing = 4.0,
+  linear_label_allow_gene_line_crossing = FALSE,
+  label_text_angle = 0,
+  gc_skew_height = 0.28,
+  gc_content_height = 0.14,
+  gc_content_linewidth = 0.8,
+  gc_legend_columns = 1,
+  label_text_colour = "category",
+  label_line_colour = "category",
+  legend_position = "right"
 )
 
-ggplasmid(
+p_right_legend
+```
+
+![pSGNDM-5 with a right-side legend](images/pSGNDM-5-linear-default-safe.png)
+
+Use a bottom legend when a circular map has enough width:
+
+```r
+p_bottom_legend <- ggplasmid(
   annotation = annotation,
   fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
+  palette = "lancet",
+  label_exclude_categories = "Other functions",
+  max_labels = 16,
+  label_wrap_width = 14,
+  label_text_size = 3.3,
+  label_linewidth = 0.45,
+  label_line_linetype = "dashed",
+  label_text_colour = "category",
+  label_line_colour = "grey70",
+  inner_radius = 0.24,
+  gc_skew_radius = 0.82,
+  gc_content_radius = 0.70,
+  gc_content_linewidth = 0.45,
   legend_position = "bottom",
   legend_columns = 3,
   gc_legend_columns = 3
 )
+
+p_bottom_legend
 ```
+
+![pSGNDM-5 with a bottom legend](images/pSGNDM-5-circular-lancet-bottom.png)
 
 The output dimensions are chosen automatically by layout. For custom files,
 use `output =` or save the returned plot with `ggsave()`:
