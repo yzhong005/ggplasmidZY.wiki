@@ -37,7 +37,7 @@ p_circular <- ggplasmid(
 p_circular
 ```
 
-![pSGNDM-5 circular map](images/pSGNDM-5-circular-detail-bold.png)
+![pSGNDM-5 circular map](images/pSGNDM-5-circular-ring-safe.png)
 
 ## Main circular controls
 

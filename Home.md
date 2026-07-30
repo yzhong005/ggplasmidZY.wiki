@@ -58,7 +58,7 @@ p_circular <- ggplasmid(
 p_circular
 ```
 
-![pSGNDM-5 circular map](images/pSGNDM-5-circular-detail-bold.png)
+![pSGNDM-5 circular map](images/pSGNDM-5-circular-ring-safe.png)
 
 The [Circular maps](Circular-map) page explains the ring anatomy, GC tracks,
 legend placement, palettes, and circular label controls.
