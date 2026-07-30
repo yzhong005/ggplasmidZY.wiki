@@ -33,7 +33,7 @@ available choices are:
 "igv"      # ggsci IGV palette
 ```
 
-For example, the public demo figures use:
+For example, choose a named `ggsci` palette:
 
 ```r
 ggplasmid(

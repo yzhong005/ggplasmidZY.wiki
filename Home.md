@@ -32,10 +32,6 @@ Zhong Y, Guo S, Schlundt J, Kwa AL in *JAC-Antimicrobial Resistance*.
 
 ## Demo figures
 
-All three demo figures explicitly use the `ggsci` `"npg"` palette. The
-[Styling, colors, and GC tracks](Styling) page shows how to choose another
-palette or replace selected category colors with your own hex values.
-
 ### Circular map
 
 ![pSGNDM-5 circular map](images/pSGNDM-5-circular.png)

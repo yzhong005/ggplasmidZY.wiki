@@ -23,9 +23,6 @@ fasta <- read_plasmid_fasta(
 
 The same public pSGNDM-5 data are used in all three figures:
 
-All three reference figures use `palette = "npg"`; palette selection is
-separate from label placement.
-
 ![Circular label placement](images/pSGNDM-5-circular.png)
 
 ![Linear labels with default connector direction](images/pSGNDM-5-linear-default.png)
