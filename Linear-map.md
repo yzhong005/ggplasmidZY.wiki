@@ -26,6 +26,10 @@ p_linear <- ggplasmid(
   linear_row_spacing = 4.0,
   linear_label_allow_gene_line_crossing = FALSE,
   label_text_angle = 0,
+  gc_skew_height = 0.28,
+  gc_content_height = 0.14,
+  gc_content_linewidth = 0.8,
+  gc_legend_columns = 1,
   label_text_colour = "category",
   label_line_colour = "category",
   legend_position = "right"
@@ -33,6 +37,8 @@ p_linear <- ggplasmid(
 
 p_linear
 ```
+
+![pSGNDM-5 four-line linear map with default connector direction](images/pSGNDM-5-linear-default.png)
 
 ```r
 # Demo 2: diagonal connector lines at 45 degrees.
@@ -49,6 +55,10 @@ p_linear_45 <- ggplasmid(
   linear_label_allow_gene_line_crossing = FALSE,
   label_line_angle = 45,
   label_text_angle = 0,
+  gc_skew_height = 0.28,
+  gc_content_height = 0.14,
+  gc_content_linewidth = 0.8,
+  gc_legend_columns = 1,
   label_text_colour = "category",
   label_line_colour = "category",
   legend_position = "right"
@@ -56,6 +66,54 @@ p_linear_45 <- ggplasmid(
 
 p_linear_45
 ```
+
+![pSGNDM-5 four-line linear map with 45-degree connectors](images/pSGNDM-5-linear-45.png)
+
+## Compare and tune
+
+The two figures use the same genome, four-line layout, labels, and GC-track
+settings. The only layout difference is the connector direction:
+
+- The first demo omits `label_line_angle`, so the default vertical direction is
+  used.
+- The second demo sets `label_line_angle = 45`, producing diagonal connectors
+  while `label_text_angle = 0` keeps the text horizontal.
+- `gc_skew_height = 0.28` and `gc_content_height = 0.14` make the GC tracks
+  easier to see than the compact defaults. `gc_content_linewidth = 0.8` makes
+  the content line thicker.
+
+The most useful layout changes are:
+
+```r
+p_linear_tuned <- ggplasmid(
+  annotation = gbk_data,
+  fasta = fasta_data,
+  name = "pSGNDM-5",
+  layout = "linear",
+  plot_line_num = 5,                    # more genome lines
+  max_labels = 48,                      # allow more labels
+  linear_label_wrap_width = 14,         # shorter label lines
+  linear_label_max_lines = 2,           # keep labels to two rows
+  linear_row_spacing = 3.4,             # smaller gap between genome lines
+  linear_label_lane_step = 0.35,        # smaller gap between pushed labels
+  linear_label_offset = 0.04,           # start labels closer to genes
+  linear_label_allow_gene_line_crossing = FALSE,
+  label_line_angle = 45,
+  label_text_angle = 0,
+  gc_skew_height = 0.22,
+  gc_content_height = 0.10,
+  gc_content_linewidth = 0.7,
+  label_text_colour = "category",
+  label_line_colour = "category",
+  legend_position = "right"
+)
+
+p_linear_tuned
+```
+
+Use `plasmid_data(p_linear_tuned)$linear_label_summary` to see how many labels
+were placed and which labels were omitted. `label_adjust()` can then move one
+selected label manually without changing the rest of the layout.
 
 ## Label placement
 
