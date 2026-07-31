@@ -65,8 +65,14 @@ content and GC-skew colors remain fixed so those tracks keep their meaning.
 
 ## Category palettes
 
-Use a built-in palette or provide selected category overrides. The following
-figure changes only three feature categories:
+Use a built-in palette or provide selected category overrides. A `category`
+column is recommended because it controls feature-arrow colors and can also
+control label text colors when `label_text_colour = "category"`. Other common
+column names are detected automatically, and any annotation-table column that
+contains valid R colors can be used with `label_text_colour` or
+`label_line_colour`.
+
+The following figure changes only three feature categories:
 
 ```r
 p_custom <- ggplasmid(
@@ -91,8 +97,8 @@ p_custom
 ![pSGNDM-5 with selected category colors](images/pSGNDM-5-custom-colors.png)
 
 `ggplasmid_colors()` returns the package's built-in category-to-color mapping.
-It is useful for inspecting valid category names; users do not need to call it
-to choose a palette.
+It is optional and useful for inspecting built-in category names; users do not
+need to call it to choose a palette or to define their own category colors.
 
 ```r
 ggplasmid_colors("plasmid")
@@ -116,6 +122,11 @@ p_custom_table <- ggplasmid(
 
 p_custom_table
 ```
+
+`gene_highlight()` sets selected gene-arrow fill colors. Label text and
+leader-line colors are controlled separately. Use `label_text_colour =
+"category"` to make labels follow the feature/category colors, or pass the
+name of a column containing valid R colors for custom label text or lines.
 
 ## Label and arrow appearance
 

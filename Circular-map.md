@@ -1,10 +1,10 @@
 # Circular maps
 
 Circular maps are the default layout for plasmids and circular phage genomes.
-The public pSGNDM-5 reference figure shows gene arrows, GC content, GC skew, a
-bp ruler, category colors, and an external label layer.
+The examples below use the public pSGNDM-5 GenBank file, whose `ORIGIN`
+sequence is read together with its feature annotation.
 
-## Reproduce the demo
+## Setup
 
 ```r
 library(ggplasmidZY)
@@ -12,111 +12,134 @@ library(ggplasmidZY)
 annotation <- read_plasmid_annotation(
   gbk = system.file("extdata", "pSGNDM_5.gbk", package = "ggplasmidZY")
 )
-
-p_circular <- ggplasmid(
-  annotation = annotation,
-  name = "pSGNDM-5",
-  layout = "circular",
-  palette = "npg",
-  label_exclude_categories = "Other functions",
-  max_labels = 24,
-  label_wrap_width = 16,
-  label_text_size = 4.0,
-  label_linewidth = 0.55,
-  label_line_linetype = "solid",
-  label_text_colour = "black",
-  label_line_colour = "grey70",
-  inner_radius = 0.30,
-  legend_position = "right"
-)
-
-p_circular
 ```
 
-![pSGNDM-5 circular map](images/pSGNDM-5-circular-ring-safe.png)
+## Demo 1: category-colored labels and dashed connectors
 
-## Main circular controls
+This is a label-rich circular layout. It uses the `jco` palette, keeps labels
+outside the ring, colors label text by category, and uses solid light-gray
+leader lines. The arrows remain visible even when a category is excluded from
+the label layer.
 
-- `inner_radius` controls the size of the center hole. A smaller value leaves
-  more room for the inner tracks and a larger value creates a more open center.
-- `gc_skew_radius` and `gc_content_radius` set the ring positions.
-- `gc_skew_height` and `gc_content_height` set track amplitude.
-- `gc_content_linewidth` changes the visible GC-content line thickness.
-- `label_anchor_radius` sets the starting distance of outside labels.
-- `label_line_length` sets the radial connector length.
-- `label_text_colour` accepts a fixed R color or a column containing valid R
-  colors.
-- `label_line_colour` accepts a fixed R color or a column containing valid R
-  colors.
-- `legend_position = "right"` gives the map more vertical room; use
-  `legend_position = "bottom"` for a compact wide layout.
+```r
+p_circular_main <- ggplasmid(
+  annotation = annotation,                    # features and sequence
+  name = "pSGNDM-5",                          # plot name
+  layout = "circular",                        # circular map
+  palette = "jco",                            # ggsci palette for feature categories
+  label_exclude_categories = "Other functions", # hide these labels only
+  max_labels = 24,                             # keep the label layer readable
+  label_wrap_width = 16,                       # wrap long labels before overlap testing
+  label_text_size = 3.5,                       # readable label size
+  label_linewidth = 0.55,                      # visible leader lines
+  label_line_linetype = "solid",               # solid leaders for contrast
+  label_text_colour = "category",              # category-colored label text
+  label_line_colour = "grey60",                # light-gray leader lines
+  inner_radius = 0.30,                          # center-hole size
+  label_anchor_radius = 1.08,                  # keep text outside the gene ring
+  label_line_length = 0.04,                    # short initial connector
+  legend_position = "right"                    # reserve vertical room
+)
 
-For more label-specific controls, see [Label control](Label-control).
-For palettes, GC-track tuning, and output dimensions, see
-[Styling](Styling).
+p_circular_main
+```
 
-## Changing the visual balance
+![pSGNDM-5 circular map with JCO colors](images/pSGNDM-5-circular-jco-labels.png)
 
-This version puts stronger GC tracks farther from the center and gives the
-content line more weight:
+The selected palette changes feature-arrow colors. `label_text_colour =
+"category"` applies the same category colors to label text, while
+`label_line_colour` controls the leader lines independently.
+
+## Demo 2: emphasize the GC tracks
+
+This version uses the `d3` palette and changes the radial positions and heights
+of the GC tracks. It uses fewer, shorter labels so the GC signal has more
+visual weight.
 
 ```r
 p_circular_gc <- ggplasmid(
-  annotation = annotation,
-  name = "pSGNDM-5",
-  layout = "circular",
-  palette = "d3",
-  max_labels = 20,
-  label_wrap_width = 15,
-  label_text_size = 3.5,
-  gc_skew_radius = 0.82,
-  gc_skew_height = 0.14,
-  gc_content_radius = 0.70,
-  gc_content_height = 0.06,
-  gc_content_linewidth = 0.45,
-  legend_position = "right"
+  annotation = annotation,                    # features and sequence
+  name = "pSGNDM-5",                          # plot name
+  layout = "circular",                        # circular map
+  palette = "d3",                             # a different ggsci palette
+  max_labels = 20,                             # reduce label density
+  label_wrap_width = 15,                       # shorter label lines
+  label_text_size = 3.5,                       # slightly smaller labels
+  label_line_linetype = "solid",               # solid connectors for contrast
+  label_text_colour = "black",                 # fixed label text color
+  label_line_colour = "grey60",                # fixed leader-line color
+  gc_skew_radius = 0.82,                        # move GC skew outward
+  gc_skew_height = 0.14,                        # emphasize skew amplitude
+  gc_content_radius = 0.70,                     # position GC content line
+  gc_content_height = 0.06,                     # show a clear content band
+  gc_content_linewidth = 0.45,                  # strengthen content line
+  legend_position = "right"                    # keep the map vertically open
 )
 
 p_circular_gc
 ```
 
-![pSGNDM-5 circular map with adjusted GC tracks](images/pSGNDM-5-circular-d3-gc.png)
+![pSGNDM-5 circular map with emphasized GC tracks](images/pSGNDM-5-circular-d3-gc.png)
 
-The same controls can also create a compact bottom-legend version. This
-example changes the palette, label count, label size, inner radius, connector
-style, and legend position together:
+`gc_skew_radius`, `gc_content_radius`, and the corresponding height settings
+change the ring position and track amplitude without changing the sequence or
+feature coordinates.
+
+## Demo 3: compact map with a bottom legend
+
+This version uses `ucscgb`, a smaller center hole, dashed connectors, and a
+bottom legend with compact rows. It is useful when the output is wide enough
+to place legends below the map.
 
 ```r
 p_circular_bottom <- ggplasmid(
-  annotation = annotation,
-  name = "pSGNDM-5",
-  layout = "circular",
-  palette = "lancet",
-  label_exclude_categories = "Other functions",
-  max_labels = 16,
-  label_wrap_width = 14,
-  label_text_size = 3.3,
-  label_linewidth = 0.45,
-  label_line_linetype = "dashed",
-  label_text_colour = "black",
-  label_line_colour = "grey70",
-  inner_radius = 0.24,
-  gc_skew_radius = 0.82,
-  gc_content_radius = 0.70,
-  gc_content_linewidth = 0.45,
-  legend_position = "bottom",
-  legend_columns = 3,
-  gc_legend_columns = 3
+  annotation = annotation,                    # features and sequence
+  name = "pSGNDM-5",                          # plot name
+  layout = "circular",                        # circular map
+  palette = "ucscgb",                         # a third palette
+  max_labels = 16,                             # compact label layer
+  label_wrap_width = 14,                       # short wrapped labels
+  label_text_size = 3.3,                       # compact text
+  label_linewidth = 0.45,                      # compact leader lines
+  label_line_linetype = "dashed",              # dashed leader lines
+  label_text_colour = "category",              # category-colored text
+  label_line_colour = "grey70",                # light-gray leaders
+  inner_radius = 0.24,                          # smaller center hole
+  gc_skew_radius = 0.82,                        # move skew outward
+  gc_content_radius = 0.70,                     # move content outward
+  gc_content_linewidth = 0.45,                  # visible content line
+  legend_position = "bottom",                  # put legends below the map
+  legend_columns = 3,                           # feature legend row
+  gc_legend_columns = 3                         # GC legend row
 )
 
 p_circular_bottom
 ```
 
-![pSGNDM-5 compact circular map with a bottom legend](images/pSGNDM-5-circular-lancet-bottom.png)
+![pSGNDM-5 compact circular map with UCSC Genome Browser colors](images/pSGNDM-5-circular-ucscgb-bottom.png)
 
-Keep the ring values inside the available plot area. When a plot feels
-compressed, first reduce `inner_radius`, move the legend to the right, or save
-the plot at a wider output size.
+The circular controls that most affect space are `inner_radius`,
+`label_anchor_radius`, `label_line_length`, and `legend_position`. Move the
+legend to the right when a bottom legend makes the map too tall.
+
+## Main circular controls
+
+- `inner_radius` controls the size of the center hole.
+- `gc_skew_radius` and `gc_content_radius` set the GC-track positions.
+- `gc_skew_height` and `gc_content_height` set track amplitude.
+- `gc_content_linewidth` changes the visible GC-content line thickness.
+- `label_anchor_radius` sets the starting distance of outside labels.
+- `label_line_length` sets the radial connector length.
+- `label_text_colour` accepts a fixed R color, `"category"`, or a column
+  containing valid R colors.
+- `label_line_colour` accepts a fixed R color or a column containing valid R
+  colors.
+- `legend_position = "right"` gives the map more vertical room;
+  `legend_position = "bottom"` gives a compact wide layout.
+
+For detailed label selection and manual movement, see [Label control](Label-control).
+For all supported palettes, GC-track styling, and output dimensions, see
+[Styling](Styling).
 
 ## Phage maps
 

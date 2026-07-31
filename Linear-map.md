@@ -24,7 +24,7 @@ p_linear <- ggplasmid(
   annotation = gbk_data,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "npg",
+  palette = "d3",
   plot_line_num = 4,
   max_labels = 36,
   linear_label_wrap_width = 18,
@@ -45,14 +45,15 @@ p_linear <- ggplasmid(
 p_linear
 ```
 
-![pSGNDM-5 four-line linear map with single-side labels](images/pSGNDM-5-linear-default-safe.png)
+![pSGNDM-5 four-line linear map with D3 colors](images/pSGNDM-5-linear-d3-default.png)
 
 ## Demo 2: diagonal connectors and a tuned layout
 
 This example combines the earlier diagonal-connector and layout-tuning
 examples. It uses five genome lines, shorter wrapped labels, compact label
 lanes, a thicker GC track, and a bottom legend. The text remains horizontal
-while the connector lines are set to 45 degrees.
+while the connector lines are set to 45 degrees. `label_text_colour =
+"category"` demonstrates category-colored label text.
 
 ```r
 # Demo 2: five-line layout with diagonal connectors and compact label lanes.
@@ -75,7 +76,7 @@ p_linear_tuned <- ggplasmid(
   gc_skew_height = 0.22,
   gc_content_height = 0.10,
   gc_content_linewidth = 0.7,
-  label_text_colour = "black",
+  label_text_colour = "category",
   label_line_colour = "grey70",
   legend_position = "bottom",
   legend_columns = 4,
@@ -97,7 +98,9 @@ Set `linear_label_side = "both"` when labels should be distributed above and
 below each genome line. The label search is still local to each genome line,
 so labels from different genome lines are not treated as one shared vertical
 lane. This example uses the complete pSGNDM-5 sequence; the cropped-region
-example is shown separately in Demo 4.
+example is shown separately in Demo 4. It allows more labels than the earlier
+compact example and uses both category-colored text and blue leader lines so
+the two-sided layout is easy to distinguish.
 
 ```r
 # Demo 3: labels above and below the gene arrows.
@@ -105,22 +108,24 @@ p_linear_both <- ggplasmid(
   annotation = gbk_data,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "lancet",
+  palette = "ucscgb",
   plot_line_num = 4,
-  max_labels = 16,
+  max_labels = 24,
   linear_label_side = "both",
-  linear_label_wrap_width = 18,
+  linear_label_wrap_width = 14,
   linear_label_max_lines = 2,
   linear_row_spacing = 4.0,
+  linear_label_lane_step = 0.35,
   linear_label_offset = 0.14,
   linear_label_allow_gene_line_crossing = FALSE,
   label_text_angle = 0,
+  label_text_size = 3.2,
+  label_text_colour = "category",
+  label_line_colour = "#2C7FB8",
   gc_skew_height = 0.28,
   gc_content_height = 0.14,
   gc_content_linewidth = 0.8,
   gc_legend_columns = 1,
-  label_text_colour = "black",
-  label_line_colour = "grey70",
   legend_position = "right"
 )
 
@@ -148,7 +153,7 @@ p_linear_region <- ggplasmid(
   layout = "linear",
   region_start = 1300,
   region_end = 16890,
-  palette = "igv",
+  palette = "aaas",
   plot_line_num = 2,
   linear_label_side = "top",
   max_labels = 36,
@@ -171,7 +176,7 @@ p_linear_region <- ggplasmid(
 p_linear_region
 ```
 
-![pSGNDM-5 cropped linear map with vertical top labels](images/pSGNDM-5-linear-region-igv.png)
+![pSGNDM-5 cropped linear map with vertical top labels](images/pSGNDM-5-linear-region-aaas.png)
 
 Use `plasmid_data(p_linear_region)$linear_label_summary` to inspect placement
 and omitted labels for the selected region.
@@ -231,8 +236,9 @@ For a first stable layout, use `label_text_angle = 0` and four genome lines.
 
 ## Manual linear adjustments
 
-Use `label_adjust()` or a data frame to move a selected label and its connector
-together:
+> **Manual adjustment:** after automatic placement is complete, use
+> `label_adjust` to move one selected label and its connector without changing
+> the rest of the layout. Linear maps target a `gene_id`.
 
 ```r
 adjustments <- data.frame(
