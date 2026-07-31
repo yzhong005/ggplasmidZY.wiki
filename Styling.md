@@ -33,6 +33,7 @@ available choices are:
 "primer"   # ggsci Primer palette
 "iterm"    # ggsci iTerm palette
 "futurama" # ggsci Futurama palette
+"locuszoom" # ggsci LocusZoom palette
 ```
 
 For example, this circular map uses the `lancet` palette, smaller labels, and

@@ -100,7 +100,7 @@ Set `linear_label_side = "both"` when labels should be distributed above and
 below each genome line. The label search is still local to each genome line,
 so labels from different genome lines are not treated as one shared vertical
 lane. This example uses the complete pSGNDM-5 sequence; the cropped-region
-example is shown separately in Demo 4. It uses the `iterm` palette, allows more
+example is shown separately in Demo 4. It uses the `locuszoom` palette, allows more
 labels than the earlier compact example, and uses category-colored text and
 dashed category-colored leader lines so the two-sided layout is easy to
 distinguish.
@@ -111,7 +111,7 @@ p_linear_both <- ggplasmid(
   annotation = gbk_data,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "iterm",
+  palette = "locuszoom",
   plot_line_num = 4,
   max_labels = 24,
   linear_label_side = "both",
@@ -136,7 +136,7 @@ p_linear_both <- ggplasmid(
 p_linear_both
 ```
 
-![pSGNDM-5 four-line iTerm linear map with labels on both sides](images/pSGNDM-5-linear-iterm-both-sides.png)
+![pSGNDM-5 four-line LocusZoom linear map with labels on both sides](images/pSGNDM-5-linear-locuszoom-both-sides.png)
 
 Use `plasmid_data(p_linear_both)$linear_label_summary` to inspect the number
 of labels placed on the top and bottom sides, along with any omitted labels.
