@@ -17,24 +17,19 @@ annotation <- read_plasmid_annotation(
 ## Choose a palette
 
 `palette` controls the colors assigned across all feature categories. The
-available choices are:
+package accepts every exported `ggsci::pal_*` palette. List the names available
+in your installed `ggsci` version with:
 
 ```r
-"npg"      # ggsci Nature Publishing Group palette
-"aaas"     # ggsci AAAS palette
-"lancet"   # ggsci Lancet palette
-"jco"      # ggsci Journal of Clinical Oncology palette
-"ucscgb"   # ggsci UCSC Genome Browser palette
-"d3"       # ggsci D3 palette
-"igv"      # ggsci IGV palette
-"observable" # ggsci Observable palette
-"nejm"     # ggsci NEJM palette
-"jama"     # ggsci JAMA palette
-"primer"   # ggsci Primer palette
-"iterm"    # ggsci iTerm palette
-"futurama" # ggsci Futurama palette
-"locuszoom" # ggsci LocusZoom palette
+sort(sub("^pal_", "", getNamespaceExports("ggsci")[
+  grepl("^pal_", getNamespaceExports("ggsci"))
+]))
 ```
+
+For example, `palette = "locuszoom"` and `palette = "futurama"` select two
+different named `ggsci` palettes. The package does not require
+`ggplasmid_colors()` for palette selection; that helper only lets you inspect
+the built-in category names and colors.
 
 For example, this circular map uses the `lancet` palette, smaller labels, and
 a bottom legend:
