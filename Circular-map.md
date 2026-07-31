@@ -28,7 +28,7 @@ p_circular_main <- ggplasmid(
   layout = "circular",                        # circular map
   palette = "jco",                            # ggsci palette for feature categories
   label_exclude_categories = "Other functions", # hide these labels only
-  max_labels = 24,                             # keep the label layer readable
+  max_labels = 36,                             # show a fuller label layer
   label_wrap_width = 16,                       # wrap long labels before overlap testing
   label_text_size = 3.5,                       # readable label size
   label_linewidth = 0.55,                      # visible leader lines
@@ -54,8 +54,7 @@ The selected palette changes feature-arrow colors. `label_text_colour =
 
 This version uses the `observable` palette, category-colored label text, and
 category-colored dashed leader lines. It also changes the radial positions and
-heights of the GC tracks, with fewer shorter labels so the GC signal keeps its
-visual weight.
+heights of the GC tracks while showing a fuller, controlled set of labels.
 
 ```r
 p_circular_gc <- ggplasmid(
@@ -63,7 +62,7 @@ p_circular_gc <- ggplasmid(
   name = "pSGNDM-5",                          # plot name
   layout = "circular",                        # circular map
   palette = "observable",                     # a different ggsci palette
-  max_labels = 20,                             # reduce label density
+  max_labels = 32,                             # show more labels while staying readable
   label_wrap_width = 15,                       # shorter label lines
   label_text_size = 3.5,                       # slightly smaller labels
   label_line_linetype = "dashed",              # dashed connectors
@@ -98,7 +97,7 @@ p_circular_bottom <- ggplasmid(
   name = "pSGNDM-5",                          # plot name
   layout = "circular",                        # circular map
   palette = "npg",                            # a third palette
-  max_labels = 16,                             # compact label layer
+  max_labels = 28,                             # fuller label layer
   label_wrap_width = 14,                       # short wrapped labels
   label_text_size = 3.3,                       # compact text
   label_linewidth = 0.45,                      # compact leader lines
