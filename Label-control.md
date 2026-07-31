@@ -155,7 +155,9 @@ connector endpoint is recalculated for the rotated text.
 
 ## Manual adjustments
 
-Use `label_adjust()` when one label needs a small final correction. Circular
+Use `label_adjust()` when one label needs a small final correction. The helper
+accepts one label directly, for example `label_adjust("tetR", hjust = 0.2)`,
+and it also accepts a data frame or named list for several labels. Circular
 adjustments can target label text:
 
 ```r

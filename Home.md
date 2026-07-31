@@ -5,9 +5,6 @@ bacteriophage genomes with `ggplot2`. It combines gene arrows, GC content, GC
 skew, category-based colors, legends, and automatic label placement in regular
 `ggplot` objects.
 
-The documentation uses the public pSGNDM-5 plasmid so every example can be
-reproduced without private genome data.
-
 ## Start here
 
 Install the development version and load the public GenBank example in RStudio:
@@ -69,8 +66,7 @@ p_circular
 
 ![pSGNDM-5 circular map with IGV colors and dashed labels](images/pSGNDM-5-circular-home-igv-dashed.png)
 
-The [Circular maps](Circular-map) page changes these controls one at a time so
-you can compare palettes, label density, GC-track emphasis, and legend layout.
+For detailed circular-map changes, see the [Circular maps](Circular-map) page.
 
 ### Linear map: five rows with default connectors
 
@@ -111,29 +107,6 @@ p_linear
 For labels on both sides, a cropped sequence region, label angles, or manual
 placement controls, continue to the [Linear maps](Linear-map) and
 [Label control](Label-control) pages.
-
-> **Manual label adjustment.** After the automatic placement is complete, use
-> `label_adjust` to move one selected label and its connector without changing
-> the rest of the map. Linear maps target a `gene_id`:
-
-```r
-linear_adjustments <- data.frame(
-  gene_id = "tetR",
-  hjust = 0.20,
-  vjust = 0.10
-)
-
-p_linear_adjusted <- ggplasmid(
-  annotation = annotation,
-  name = "pSGNDM-5",
-  layout = "linear",
-  plot_line_num = 5,
-  palette = "aaas",
-  label_adjust = linear_adjustments
-)
-
-p_linear_adjusted
-```
 
 ## Documentation map
 

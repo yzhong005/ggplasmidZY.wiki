@@ -16,7 +16,8 @@ gbk_data <- read_plasmid_annotation(gbk = gbk_file)
 ## Demo 1: single-side labels
 
 The default layout places labels above the gene arrows and uses vertical
-connector lines. Omitting `label_line_angle` keeps that default direction.
+connector lines. Omitting `label_line_angle` keeps that default direction. The
+`nejm` palette gives this first demo a different visual starting point.
 
 ```r
 # Demo 1: single-side labels with default vertical connectors.
@@ -24,7 +25,7 @@ p_linear <- ggplasmid(
   annotation = gbk_data,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "d3",
+  palette = "nejm",
   plot_line_num = 4,
   max_labels = 36,
   linear_label_wrap_width = 18,
@@ -45,7 +46,7 @@ p_linear <- ggplasmid(
 p_linear
 ```
 
-![pSGNDM-5 four-line linear map with D3 colors](images/pSGNDM-5-linear-d3-default.png)
+![pSGNDM-5 four-line linear map with NEJM colors](images/pSGNDM-5-linear-nejm-default.png)
 
 ## Demo 2: diagonal connectors and a tuned layout
 
@@ -53,7 +54,8 @@ This example combines the earlier diagonal-connector and layout-tuning
 examples. It uses five genome lines, shorter wrapped labels, compact label
 lanes, a thicker GC track, and a bottom legend. The text remains horizontal
 while the connector lines are set to 45 degrees. `label_text_colour =
-"category"` demonstrates category-colored label text.
+"category"` demonstrates category-colored label text, and the `jama` palette
+changes the feature-arrow colors.
 
 ```r
 # Demo 2: five-line layout with diagonal connectors and compact label lanes.
@@ -61,7 +63,7 @@ p_linear_tuned <- ggplasmid(
   annotation = gbk_data,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "jco",
+  palette = "jama",
   plot_line_num = 5,
   max_labels = 48,
   linear_label_wrap_width = 14,
@@ -86,7 +88,7 @@ p_linear_tuned <- ggplasmid(
 p_linear_tuned
 ```
 
-![pSGNDM-5 five-line linear map with diagonal connectors](images/pSGNDM-5-linear-jco-diagonal-tuned.png)
+![pSGNDM-5 five-line linear map with JAMA colors and diagonal connectors](images/pSGNDM-5-linear-jama-diagonal-tuned.png)
 
 Use `plasmid_data(p_linear_tuned)$linear_label_summary` to see how many labels
 were placed and which labels were omitted. `label_adjust()` can then move one
@@ -98,9 +100,10 @@ Set `linear_label_side = "both"` when labels should be distributed above and
 below each genome line. The label search is still local to each genome line,
 so labels from different genome lines are not treated as one shared vertical
 lane. This example uses the complete pSGNDM-5 sequence; the cropped-region
-example is shown separately in Demo 4. It allows more labels than the earlier
-compact example and uses both category-colored text and blue leader lines so
-the two-sided layout is easy to distinguish.
+example is shown separately in Demo 4. It uses the `igv` palette, allows more
+labels than the earlier compact example, and uses category-colored text and
+dashed category-colored leader lines so the two-sided layout is easy to
+distinguish.
 
 ```r
 # Demo 3: labels above and below the gene arrows.
@@ -108,7 +111,7 @@ p_linear_both <- ggplasmid(
   annotation = gbk_data,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "ucscgb",
+  palette = "igv",
   plot_line_num = 4,
   max_labels = 24,
   linear_label_side = "both",
@@ -121,7 +124,8 @@ p_linear_both <- ggplasmid(
   label_text_angle = 0,
   label_text_size = 3.2,
   label_text_colour = "category",
-  label_line_colour = "#2C7FB8",
+  label_line_colour = "category",
+  label_line_linetype = "dashed",
   gc_skew_height = 0.28,
   gc_content_height = 0.14,
   gc_content_linewidth = 0.8,
@@ -132,7 +136,7 @@ p_linear_both <- ggplasmid(
 p_linear_both
 ```
 
-![pSGNDM-5 four-line linear map with labels on both sides](images/pSGNDM-5-linear-both-sides.png)
+![pSGNDM-5 four-line IGV linear map with labels on both sides](images/pSGNDM-5-linear-igv-both-sides.png)
 
 Use `plasmid_data(p_linear_both)$linear_label_summary` to inspect the number
 of labels placed on the top and bottom sides, along with any omitted labels.
@@ -153,7 +157,7 @@ p_linear_region <- ggplasmid(
   layout = "linear",
   region_start = 1300,
   region_end = 16890,
-  palette = "aaas",
+  palette = "primer",
   plot_line_num = 2,
   linear_label_side = "top",
   max_labels = 36,
@@ -176,7 +180,7 @@ p_linear_region <- ggplasmid(
 p_linear_region
 ```
 
-![pSGNDM-5 cropped linear map with vertical top labels](images/pSGNDM-5-linear-region-aaas.png)
+![pSGNDM-5 cropped linear map with Primer colors and vertical top labels](images/pSGNDM-5-linear-region-primer.png)
 
 Use `plasmid_data(p_linear_region)$linear_label_summary` to inspect placement
 and omitted labels for the selected region.
@@ -238,23 +242,52 @@ For a first stable layout, use `label_text_angle = 0` and four genome lines.
 
 > **Manual adjustment:** after automatic placement is complete, use
 > `label_adjust` to move one selected label and its connector without changing
-> the rest of the layout. Linear maps target a `gene_id`.
+> the rest of the layout. The single-label helper can target a `gene_id`:
+
+```r
+ggplasmid(
+  annotation = gbk_data,
+  name = "pSGNDM-5",
+  layout = "linear",
+  plot_line_num = 4,
+  label_adjust = label_adjust(
+    "tetR",
+    hjust = 0.20,
+    vjust = 0.10
+  )
+)
+```
+
+For several labels, the same argument also accepts a data frame or a named
+list. The data-frame form can use `gene_id`, `gene`, `label`, or another
+recognized label column:
 
 ```r
 adjustments <- data.frame(
-  gene_id = "tetR",
-  hjust = 0.20,
-  vjust = 0.10
+  gene_id = c("tetR", "qacE"),
+  hjust = c(0.20, -0.10),
+  vjust = c(0.10, 0.05)
 )
 
-ggplasmid(
+adjustments_list <- list(
+  tetR = list(hjust = 0.20, vjust = 0.10),
+  qacE = list(hjust = -0.10, vjust = 0.05)
+)
+
+# Use either object in the ggplasmid() call:
+p_linear_adjusted <- ggplasmid(
   annotation = gbk_data,
   name = "pSGNDM-5",
   layout = "linear",
   plot_line_num = 4,
   label_adjust = adjustments
 )
+
+p_linear_adjusted
 ```
+
+Replace `adjustments` with `adjustments_list` when the named-list form is more
+convenient.
 
 For label filtering, wrapping, manual movement, and omitted-label diagnostics,
 see [Label control](Label-control). For GC-track thickness, colors, legends,

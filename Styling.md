@@ -27,6 +27,10 @@ available choices are:
 "ucscgb"   # ggsci UCSC Genome Browser palette
 "d3"       # ggsci D3 palette
 "igv"      # ggsci IGV palette
+"observable" # ggsci Observable palette
+"nejm"     # ggsci NEJM palette
+"jama"     # ggsci JAMA palette
+"primer"   # ggsci Primer palette
 ```
 
 For example, this circular map uses the `lancet` palette, smaller labels, and
@@ -62,6 +66,10 @@ p_palette
 
 The `ggsci` package must be installed for the named `ggsci` palettes. GC
 content and GC-skew colors remain fixed so those tracks keep their meaning.
+
+For legend layout, use `legend_position = "right"`, `"left"`, `"top"`, or
+`"bottom"` for an outside legend. Use `legend_position = "left_top"` when the
+legend should sit inside the upper-left corner of the plot.
 
 ## Category palettes
 
