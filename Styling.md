@@ -31,6 +31,8 @@ available choices are:
 "nejm"     # ggsci NEJM palette
 "jama"     # ggsci JAMA palette
 "primer"   # ggsci Primer palette
+"iterm"    # ggsci iTerm palette
+"futurama" # ggsci Futurama palette
 ```
 
 For example, this circular map uses the `lancet` palette, smaller labels, and

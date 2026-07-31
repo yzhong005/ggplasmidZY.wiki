@@ -88,7 +88,7 @@ feature coordinates.
 
 ## Demo 3: compact map with an upper-left legend
 
-This version uses `ucscgb`, a smaller center hole, black label text, and a
+This version uses `npg`, a smaller center hole, black label text, and a
 legend placed in the upper-left corner of the plot. It is useful when the
 legend should stay close to the map without using a full side or bottom band.
 
@@ -97,7 +97,7 @@ p_circular_bottom <- ggplasmid(
   annotation = annotation,                    # features and sequence
   name = "pSGNDM-5",                          # plot name
   layout = "circular",                        # circular map
-  palette = "ucscgb",                         # a third palette
+  palette = "npg",                            # a third palette
   max_labels = 16,                             # compact label layer
   label_wrap_width = 14,                       # short wrapped labels
   label_text_size = 3.3,                       # compact text
@@ -117,7 +117,7 @@ p_circular_bottom <- ggplasmid(
 p_circular_bottom
 ```
 
-![pSGNDM-5 compact circular map with an upper-left legend](images/pSGNDM-5-circular-ucscgb-left-top.png)
+![pSGNDM-5 compact circular map with an upper-left legend](images/pSGNDM-5-circular-npg-left-top.png)
 
 The circular controls that most affect space are `inner_radius`,
 `label_anchor_radius`, `label_line_length`, and `legend_position`. Move the
