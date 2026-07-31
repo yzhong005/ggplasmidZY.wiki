@@ -12,9 +12,6 @@ library(ggplasmidZY)
 annotation <- read_plasmid_annotation(
   gbk = system.file("extdata", "pSGNDM_5.gbk", package = "ggplasmidZY")
 )
-fasta <- read_plasmid_fasta(
-  system.file("extdata", "pSGNDM_5.fasta", package = "ggplasmidZY")
-)
 ```
 
 ## Choose a palette
@@ -23,7 +20,6 @@ fasta <- read_plasmid_fasta(
 available choices are:
 
 ```r
-"default"  # ggplasmid's scheme-specific defaults
 "npg"      # ggsci Nature Publishing Group palette
 "aaas"     # ggsci AAAS palette
 "lancet"   # ggsci Lancet palette
@@ -39,7 +35,6 @@ a bottom legend:
 ```r
 p_palette <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
   palette = "lancet",
@@ -49,7 +44,7 @@ p_palette <- ggplasmid(
   label_text_size = 3.3,
   label_linewidth = 0.45,
   label_line_linetype = "dashed",
-  label_text_colour = "category",
+  label_text_colour = "black",
   label_line_colour = "grey70",
   inner_radius = 0.24,
   gc_skew_radius = 0.82,
@@ -76,10 +71,9 @@ figure changes only three feature categories:
 ```r
 p_custom <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
-  palette = "default",
+  palette = "npg",
   max_labels = 20,
   label_text_size = 3.5,
   label_exclude_categories = "Other functions",
@@ -96,7 +90,7 @@ p_custom
 
 ![pSGNDM-5 with selected category colors](images/pSGNDM-5-custom-colors.png)
 
-`ggplasmid_colors()` returns the package's default category-to-color mapping.
+`ggplasmid_colors()` returns the package's built-in category-to-color mapping.
 It is useful for inspecting valid category names; users do not need to call it
 to choose a palette.
 
@@ -116,7 +110,6 @@ my_colors <- data.frame(
 
 p_custom_table <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   gene_highlight = gene_highlight(my_colors)
 )
@@ -129,7 +122,6 @@ p_custom_table
 ```r
 p_label_style <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "linear",
   plot_line_num = 4,
@@ -157,14 +149,13 @@ p_label_style
 
 ## GC content and GC skew
 
-GC tracks use the supplied FASTA sequence. For circular maps, radius controls
-position around the center. For linear maps, height controls the vertical
-amplitude of the tracks.
+For GenBank input, GC tracks use the `ORIGIN` sequence directly. For
+annotation-table input, supply a FASTA file. For circular maps, radius controls
+position around the center; for linear maps, height controls track amplitude.
 
 ```r
 p_linear_gc <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "linear",
   palette = "igv",
@@ -175,7 +166,7 @@ p_linear_gc <- ggplasmid(
   gc_content_height = 0.18,    # taller GC-content line
   gc_content_linewidth = 1.0,  # thicker content line
   gc_legend_columns = 1,
-  label_text_colour = "category",
+  label_text_colour = "black",
   label_line_colour = "grey70",
   legend_position = "right"
 )
@@ -193,7 +184,6 @@ For circular maps, the corresponding controls are:
 ```r
 p_circular_gc <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
   palette = "d3",
@@ -220,10 +210,9 @@ Use a right-side legend for a wide linear map:
 ```r
 p_right_legend <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "default",
+  palette = "npg",
   plot_line_num = 4,
   max_labels = 36,
   linear_label_wrap_width = 18,
@@ -235,8 +224,8 @@ p_right_legend <- ggplasmid(
   gc_content_height = 0.14,
   gc_content_linewidth = 0.8,
   gc_legend_columns = 1,
-  label_text_colour = "category",
-  label_line_colour = "category",
+  label_text_colour = "black",
+  label_line_colour = "grey70",
   legend_position = "right"
 )
 
@@ -250,7 +239,6 @@ Use a bottom legend when a circular map has enough width:
 ```r
 p_bottom_legend <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
   palette = "lancet",
@@ -260,7 +248,7 @@ p_bottom_legend <- ggplasmid(
   label_text_size = 3.3,
   label_linewidth = 0.45,
   label_line_linetype = "dashed",
-  label_text_colour = "category",
+  label_text_colour = "black",
   label_line_colour = "grey70",
   inner_radius = 0.24,
   gc_skew_radius = 0.82,

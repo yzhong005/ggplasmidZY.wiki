@@ -14,9 +14,6 @@ library(ggplasmidZY)
 annotation <- read_plasmid_annotation(
   gbk = system.file("extdata", "pSGNDM_5.gbk", package = "ggplasmidZY")
 )
-fasta <- read_plasmid_fasta(
-  system.file("extdata", "pSGNDM_5.fasta", package = "ggplasmidZY")
-)
 ```
 
 ## Reference demos
@@ -33,7 +30,6 @@ These options affect labels, not the gene arrows:
 # A compact circular label layer.
 p_compact <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
   palette = "npg",
@@ -43,7 +39,7 @@ p_compact <- ggplasmid(
   label_text_size = 3.0,
   label_linewidth = 0.45,
   label_line_linetype = "dashed",
-  label_text_colour = "category",
+  label_text_colour = "black",
   label_line_colour = "grey70",
   inner_radius = 0.30,
   legend_position = "right"
@@ -66,7 +62,6 @@ from the label set, use `label_exclude_categories`, for example:
 ```r
 ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   label_unknown = TRUE,
   label_exclude_categories = "Other functions"
@@ -109,10 +104,9 @@ Linear labels are handled independently for each genome line:
 ```r
 p_linear <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "default",
+  palette = "npg",
   plot_line_num = 4,
   max_labels = 36,
   linear_label_wrap_width = 18,
@@ -123,8 +117,8 @@ p_linear <- ggplasmid(
   gc_content_height = 0.14,
   gc_content_linewidth = 0.8,
   gc_legend_columns = 1,
-  label_text_colour = "category",
-  label_line_colour = "category",
+  label_text_colour = "black",
+  label_line_colour = "grey70",
   legend_position = "right"
 )
 
@@ -167,7 +161,6 @@ adjustments can target label text:
 ```r
 ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   label_adjust = label_adjust(
     label = "RelB/StbD replicon stabilization protein (antitoxin to RelE/StbE)",
@@ -189,7 +182,6 @@ linear_adjustments <- data.frame(
 
 p_linear_adjusted <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "linear",
   plot_line_num = 4,
@@ -211,7 +203,6 @@ If Windows reports a font database warning, use a portable font family:
 ```r
 ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   font_family = "sans"
 )

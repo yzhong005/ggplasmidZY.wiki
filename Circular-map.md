@@ -12,13 +12,9 @@ library(ggplasmidZY)
 annotation <- read_plasmid_annotation(
   gbk = system.file("extdata", "pSGNDM_5.gbk", package = "ggplasmidZY")
 )
-fasta <- read_plasmid_fasta(
-  system.file("extdata", "pSGNDM_5.fasta", package = "ggplasmidZY")
-)
 
 p_circular <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
   palette = "npg",
@@ -28,8 +24,8 @@ p_circular <- ggplasmid(
   label_text_size = 4.0,
   label_linewidth = 0.55,
   label_line_linetype = "solid",
-  label_text_colour = "category",
-  label_line_colour = "category",
+  label_text_colour = "black",
+  label_line_colour = "grey70",
   inner_radius = 0.30,
   legend_position = "right"
 )
@@ -48,8 +44,10 @@ p_circular
 - `gc_content_linewidth` changes the visible GC-content line thickness.
 - `label_anchor_radius` sets the starting distance of outside labels.
 - `label_line_length` sets the radial connector length.
-- `label_text_colour = "category"` colors label text by feature category.
-- `label_line_colour = "category"` colors connector lines by category.
+- `label_text_colour` accepts a fixed R color or a column containing valid R
+  colors.
+- `label_line_colour` accepts a fixed R color or a column containing valid R
+  colors.
 - `legend_position = "right"` gives the map more vertical room; use
   `legend_position = "bottom"` for a compact wide layout.
 
@@ -65,7 +63,6 @@ content line more weight:
 ```r
 p_circular_gc <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
   palette = "d3",
@@ -92,7 +89,6 @@ style, and legend position together:
 ```r
 p_circular_bottom <- ggplasmid(
   annotation = annotation,
-  fasta = fasta,
   name = "pSGNDM-5",
   layout = "circular",
   palette = "lancet",
@@ -102,7 +98,7 @@ p_circular_bottom <- ggplasmid(
   label_text_size = 3.3,
   label_linewidth = 0.45,
   label_line_linetype = "dashed",
-  label_text_colour = "category",
+  label_text_colour = "black",
   label_line_colour = "grey70",
   inner_radius = 0.24,
   gc_skew_radius = 0.82,

@@ -9,17 +9,14 @@ connector direction and one with diagonal connectors.
 library(ggplasmidZY)
 
 gbk_file <- system.file("extdata", "pSGNDM_5.gbk", package = "ggplasmidZY")
-fasta_file <- system.file("extdata", "pSGNDM_5.fasta", package = "ggplasmidZY")
 gbk_data <- read_plasmid_annotation(gbk = gbk_file)
-fasta_data <- read_plasmid_fasta(fasta_file)
 
 # Demo 1: default vertical connector direction (90 degrees).
 p_linear <- ggplasmid(
   annotation = gbk_data,
-  fasta = fasta_data,
   name = "pSGNDM-5",
   layout = "linear",
-  palette = "default",
+  palette = "npg",
   plot_line_num = 4,
   max_labels = 36,
   linear_label_wrap_width = 18,
@@ -31,8 +28,8 @@ p_linear <- ggplasmid(
   gc_content_height = 0.14,
   gc_content_linewidth = 0.8,
   gc_legend_columns = 1,
-  label_text_colour = "category",
-  label_line_colour = "category",
+  label_text_colour = "black",
+  label_line_colour = "grey70",
   legend_position = "right"
 )
 
@@ -45,7 +42,6 @@ p_linear
 # Demo 2: diagonal connector lines at 45 degrees.
 p_linear_45 <- ggplasmid(
   annotation = gbk_data,
-  fasta = fasta_data,
   name = "pSGNDM-5",
   layout = "linear",
   palette = "aaas",
@@ -62,8 +58,8 @@ p_linear_45 <- ggplasmid(
   gc_content_height = 0.14,
   gc_content_linewidth = 0.8,
   gc_legend_columns = 1,
-  label_text_colour = "category",
-  label_line_colour = "category",
+  label_text_colour = "black",
+  label_line_colour = "grey70",
   legend_position = "right"
 )
 
@@ -92,7 +88,6 @@ The most useful layout changes are:
 ```r
 p_linear_tuned <- ggplasmid(
   annotation = gbk_data,
-  fasta = fasta_data,
   name = "pSGNDM-5",
   layout = "linear",
   palette = "jco",
@@ -110,8 +105,8 @@ p_linear_tuned <- ggplasmid(
   gc_skew_height = 0.22,
   gc_content_height = 0.10,
   gc_content_linewidth = 0.7,
-  label_text_colour = "category",
-  label_line_colour = "category",
+  label_text_colour = "black",
+  label_line_colour = "grey70",
   legend_position = "bottom",
   legend_columns = 4,
   gc_legend_columns = 4
@@ -125,6 +120,44 @@ p_linear_tuned
 Use `plasmid_data(p_linear_tuned)$linear_label_summary` to see how many labels
 were placed and which labels were omitted. `label_adjust()` can then move one
 selected label manually without changing the rest of the layout.
+
+## Labels on both sides
+
+Set `linear_label_side = "both"` to let each genome line receive labels above
+and below its gene arrows. The label search remains local to each genome line,
+so labels from different genome lines are not treated as one shared vertical
+lane. The following example also shows a 1-based sequence window; features and
+the GenBank `ORIGIN` sequence are clipped and rebased to that window before
+the GC tracks are calculated.
+
+```r
+p_linear_both <- ggplasmid(
+  gbk = gbk_file,
+  name = "pSGNDM-5",
+  layout = "linear",
+  region_start = 1300,
+  region_end = 16890,
+  palette = "lancet",
+  plot_line_num = 2,
+  linear_label_side = "both",
+  linear_label_wrap_width = 18,
+  linear_label_max_lines = 2,
+  linear_row_spacing = 4,
+  label_text_size = 4.2,
+  gc_skew_height = 0.24,
+  gc_content_height = 0.12,
+  gc_content_linewidth = 0.8,
+  gc_legend_columns = 1,
+  legend_position = "right"
+)
+
+p_linear_both
+```
+
+![pSGNDM-5 two-sided regional linear map](images/pSGNDM-5-linear-both-lancet-region.png)
+
+Use `plasmid_data(p_linear_both)$linear_label_summary` to inspect the number
+of labels placed on the top and bottom sides, along with any omitted labels.
 
 ## Label placement
 
@@ -162,7 +195,6 @@ With `label_text_angle = 0`, text stays horizontal and
 ```r
 ggplasmid(
   annotation = gbk_data,
-  fasta = fasta_data,
   name = "pSGNDM-5",
   layout = "linear",
   plot_line_num = 4,
@@ -193,7 +225,6 @@ adjustments <- data.frame(
 
 ggplasmid(
   annotation = gbk_data,
-  fasta = fasta_data,
   name = "pSGNDM-5",
   layout = "linear",
   plot_line_num = 4,
