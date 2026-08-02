@@ -113,13 +113,10 @@ p_circular_bottom <- ggplasmid(
   gc_skew_radius = 0.82,                        # move skew outward
   gc_content_radius = 0.70,                     # move content outward
   gc_content_linewidth = 0.45,                  # visible content line
-  legend_position = "top",                     # place the legend above the map
+  legend_position = "left_top",                # top-left legend above the map
   legend_columns = 1,                           # vertical feature legend
   gc_legend_columns = 1                         # vertical GC legend
 )
-
-p_circular_bottom <- p_circular_bottom +
-  ggplot2::theme(legend.justification = "left")
 
 p_circular_bottom
 ```
@@ -147,8 +144,8 @@ legend to the right when a bottom legend makes the map too tall.
 - `legend_position = "right"` gives the map more vertical room;
   `legend_position = "bottom"` gives a compact wide layout;
   `legend_position = "top"` places the legends above the map; and
-  `legend_position = "left_top"` puts the legend inside the upper-left plot
-  corner.
+  `legend_position = "left_top"` anchors the legend at the upper-left above
+  the map.
 
 For detailed label selection and manual movement, see [Label control](Label-control).
 For all supported palettes, GC-track styling, and output dimensions, see
