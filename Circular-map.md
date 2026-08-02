@@ -18,8 +18,8 @@ annotation <- read_plasmid_annotation(
 
 This is a label-rich circular layout. It uses the `jco` palette, keeps labels
 outside the ring, colors label text by category, and uses solid light-gray
-leader lines. The arrows remain visible even when a category is excluded from
-the label layer.
+leader lines. The legend is placed above the map, and the arrows remain
+visible even when a category is excluded from the label layer.
 
 ```r
 p_circular_main <- ggplasmid(
@@ -39,7 +39,7 @@ p_circular_main <- ggplasmid(
   label_anchor_radius = 1.04,                  # keep text close to the gene ring
   label_lane_step = 0.012,                      # compact radial label layers
   label_line_length = 0.04,                    # short initial connector
-  legend_position = "right"                    # reserve vertical room
+  legend_position = "top"                      # place legends above the map
 )
 
 p_circular_main
@@ -63,7 +63,7 @@ p_circular_gc <- ggplasmid(
   name = "pSGNDM-5",                          # plot name
   layout = "circular",                        # circular map
   palette = "observable",                     # a different ggsci palette
-  max_labels = 48,                             # show about 50 labels
+  max_labels = 55,                             # show a fuller set of labels
   label_wrap_width = 18,                       # shorter label lines
   label_text_size = 3.5,                       # slightly smaller labels
   label_line_linetype = "dashed",              # dashed connectors
@@ -88,11 +88,11 @@ p_circular_gc
 change the ring position and track amplitude without changing the sequence or
 feature coordinates.
 
-## Demo 3: map with an upper-left legend
+## Demo 3: map with an external legend
 
 This version uses `npg`, a smaller center hole, black label text, and a
-legend placed in the upper-left corner of the plot. It shows about 50 labels
-while keeping the legend close to the map.
+legend placed to the right of the plot so it cannot cover the map. It shows
+about 50 labels while keeping the legend close to the map.
 
 ```r
 p_circular_bottom <- ggplasmid(
@@ -113,7 +113,7 @@ p_circular_bottom <- ggplasmid(
   gc_skew_radius = 0.82,                        # move skew outward
   gc_content_radius = 0.70,                     # move content outward
   gc_content_linewidth = 0.45,                  # visible content line
-  legend_position = "left_top",                # upper-left plot corner
+  legend_position = "right",                   # keep the legend outside the map
   legend_columns = 1,                           # vertical feature legend
   gc_legend_columns = 1                         # vertical GC legend
 )
@@ -121,7 +121,7 @@ p_circular_bottom <- ggplasmid(
 p_circular_bottom
 ```
 
-![pSGNDM-5 compact circular map with an upper-left legend](images/pSGNDM-5-circular-npg-left-top.png)
+![pSGNDM-5 compact circular map with an external legend](images/pSGNDM-5-circular-npg-right.png)
 
 The circular controls that most affect space are `inner_radius`,
 `label_anchor_radius`, `label_line_length`, and `legend_position`. Move the
@@ -142,7 +142,8 @@ legend to the right when a bottom legend makes the map too tall.
 - `label_line_colour` accepts a fixed R color or a column containing valid R
   colors.
 - `legend_position = "right"` gives the map more vertical room;
-  `legend_position = "bottom"` gives a compact wide layout; and
+  `legend_position = "bottom"` gives a compact wide layout;
+  `legend_position = "top"` places the legends above the map; and
   `legend_position = "left_top"` puts the legend inside the upper-left plot
   corner.
 
