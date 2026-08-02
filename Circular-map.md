@@ -142,6 +142,7 @@ p_circular_bottom <- ggplasmid(
 )
 
 align_legend_right <- function(plot) {
+  plot <- plot + ggplot2::theme(legend.box.just = "right")
   grob <- ggplot2::ggplotGrob(plot)
   guide_index <- which(grob$layout$name == "guide-box-top")
   guide_box <- grob$grobs[[guide_index[[1L]]]]
@@ -176,9 +177,9 @@ p_circular_bottom
 The circular controls that most affect space are `inner_radius`,
 `label_anchor_radius`, `label_line_length`, and `legend_position`. Move the
 legend to the right when a bottom legend makes the map too tall.
-For a stacked upper-left legend, `align_legend_right()` only pads the narrower
-GC guide so its right edge matches the category legend; it does not change the
-map or label placement.
+For a stacked upper-left legend, `align_legend_right()` right-justifies the
+guide boxes and pads the narrower GC guide so its right edge matches the
+category legend; it does not change the map or label placement.
 
 ## Main circular controls
 
