@@ -94,9 +94,8 @@ feature coordinates.
 ## Demo 3: map with an upper-left legend
 
 This version uses `npg`, a smaller center hole, black label text, and a
-compact three-column legend anchored at the upper-left above the map so it
-cannot cover the ring. It shows about 50 labels while keeping the legend
-close to the map.
+one-column legend anchored at the upper-left above the map so it cannot cover
+the ring. It shows about 50 labels while keeping the legend close to the map.
 
 ```r
 p_circular_bottom <- ggplasmid(
@@ -118,8 +117,8 @@ p_circular_bottom <- ggplasmid(
   gc_content_radius = 0.70,                     # move content outward
   gc_content_linewidth = 0.45,                  # visible content line
   legend_position = "left_top",                # top-left legend above the map
-  legend_columns = 3,                           # compact feature legend
-  gc_legend_columns = 3                         # compact GC legend
+  legend_columns = 1,                           # one-column feature legend
+  gc_legend_columns = 1                         # one-column GC legend
 )
 
 p_circular_bottom
