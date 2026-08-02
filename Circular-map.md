@@ -136,13 +136,10 @@ p_circular_bottom <- ggplasmid(
   gc_content_radius = 0.70,                     # move content outward
   gc_content_height = 0.07,                     # balanced GC-content track
   gc_content_linewidth = 0.55,                  # balanced content line
-  legend_position = "left_top",                # top-left legend above the map
+  legend_position = "left_top",                # upper-left legend beside the map
   legend_columns = 1,                           # one-column feature legend
   gc_legend_columns = 1                         # one-column GC legend
 )
-
-p_circular_bottom <- p_circular_bottom +
-  ggplot2::theme(legend.box.just = "left")
 
 p_circular_bottom
 ```
@@ -152,9 +149,11 @@ p_circular_bottom
 The circular controls that most affect space are `inner_radius`,
 `label_anchor_radius`, `label_line_length`, and `legend_position`. Move the
 legend to the right when a bottom legend makes the map too tall.
-For a stacked upper-left legend, `legend.box.just = "left"` keeps the GC legend
-line start aligned with the left edge of the feature color key. It does not
-change the map or label placement.
+Corner positions place the legend on the corresponding side of the map. The
+upper positions align the top of the legend with the highest outside label;
+the lower positions align the bottom of the legend with the lowest outside
+label. This keeps the legend in the intended corner without adding an
+unnecessary block of empty space above or below the label envelope.
 
 ## Main circular controls
 
