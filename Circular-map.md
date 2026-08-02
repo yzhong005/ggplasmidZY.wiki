@@ -113,9 +113,8 @@ feature coordinates.
 ## Demo 3: map with an upper-left legend
 
 This version uses `npg`, a smaller center hole, black label text, and a
-compact one-column legend anchored at the upper-left above the map so it
-cannot cover the ring. It shows about 50 labels while keeping the legend close
-to the map.
+compact one-column legend anchored to the upper-left edge of the outer label
+envelope. It shows about 50 labels without reserving an external legend band.
 
 ```r
 p_circular_bottom <- ggplasmid(
@@ -137,7 +136,7 @@ p_circular_bottom <- ggplasmid(
   gc_content_radius = 0.70,                     # move content outward
   gc_content_height = 0.07,                     # balanced GC-content track
   gc_content_linewidth = 0.55,                  # balanced content line
-  legend_position = "left_top",                # upper-left legend above the map
+  legend_position = "left_top",                # legend inside upper-left corner
   legend_columns = 1,                           # one-column feature legend
   gc_legend_columns = 1                         # one-column GC legend
 )
@@ -150,9 +149,12 @@ p_circular_bottom
 The circular controls that most affect space are `inner_radius`,
 `label_anchor_radius`, `label_line_length`, and `legend_position`. Move the
 legend to the right when a bottom legend makes the map too tall.
-Corner positions keep the one-column legends in the matching upper or lower
-outer band, anchored to the left or right corner without consuming the map's
-horizontal plotting width.
+Corner positions use ggplot2's `legend.position = "inside"` mode. For circular
+maps, the package extends the four inside anchors to the measured label
+envelope: the upper-left legend follows `(xmin, ymax)`, upper-right follows
+`(xmax, ymax)`, lower-left follows `(xmin, ymin)`, and lower-right follows
+`(xmax, ymin)`. This aligns each legend with the outermost label text rather
+than with the gene ring.
 
 ## Main circular controls
 
@@ -175,9 +177,9 @@ horizontal plotting width.
 - `legend_position = "right"` gives the map more vertical room;
   `legend_position = "bottom"` gives a compact wide layout;
   `legend_position = "top"` places the legends above the map; and
-  `legend_position = "left_top"` anchors the legend at the upper-left above
-  the map. The other corner positions are `"right_top"`, `"left_bottom"`,
-  and `"right_bottom"`; they also keep the legend outside the map.
+  `legend_position = "left_top"` anchors the legend to the upper-left edge of
+  the label envelope. The other corner positions are `"right_top"`,
+  `"left_bottom"`, and `"right_bottom"`.
 
 For detailed label selection and manual movement, see [Label control](Label-control).
 For all supported palettes, GC-track styling, and output dimensions, see
