@@ -18,8 +18,9 @@ annotation <- read_plasmid_annotation(
 
 This is a label-rich circular layout. It uses the `jco` palette, keeps labels
 outside the ring, colors label text by category, and uses solid light-gray
-leader lines. The legend is placed above the map, and the arrows remain
-visible even when a category is excluded from the label layer.
+leader lines. The legend is placed above the map in a compact five-column
+layout, and the arrows remain visible even when a category is excluded from
+the label layer.
 
 ```r
 p_circular_main <- ggplasmid(
@@ -39,7 +40,9 @@ p_circular_main <- ggplasmid(
   label_anchor_radius = 1.04,                  # keep text close to the gene ring
   label_lane_step = 0.012,                      # compact radial label layers
   label_line_length = 0.04,                    # short initial connector
-  legend_position = "top"                      # place legends above the map
+  legend_position = "top",                     # place legends above the map
+  legend_columns = 5,                           # compact feature legend
+  gc_legend_columns = 3                         # compact GC legend
 )
 
 p_circular_main
@@ -91,8 +94,9 @@ feature coordinates.
 ## Demo 3: map with an upper-left legend
 
 This version uses `npg`, a smaller center hole, black label text, and a
-legend anchored at the upper-left above the map so it cannot cover the ring.
-It shows about 50 labels while keeping the legend close to the map.
+compact three-column legend anchored at the upper-left above the map so it
+cannot cover the ring. It shows about 50 labels while keeping the legend
+close to the map.
 
 ```r
 p_circular_bottom <- ggplasmid(
@@ -114,8 +118,8 @@ p_circular_bottom <- ggplasmid(
   gc_content_radius = 0.70,                     # move content outward
   gc_content_linewidth = 0.45,                  # visible content line
   legend_position = "left_top",                # top-left legend above the map
-  legend_columns = 1,                           # vertical feature legend
-  gc_legend_columns = 1                         # vertical GC legend
+  legend_columns = 3,                           # compact feature legend
+  gc_legend_columns = 3                         # compact GC legend
 )
 
 p_circular_bottom
