@@ -28,18 +28,22 @@ p_circular_main <- ggplasmid(
   layout = "circular",                        # circular map
   palette = "jco",                            # ggsci palette for feature categories
   label_exclude_categories = "Other functions", # hide these labels only
-  max_labels = 36,                             # show a fuller label layer
-  label_wrap_width = 16,                       # wrap long labels before overlap testing
+  max_labels = 48,                             # show about 50 selected labels
+  label_wrap_width = 18,                       # wrap long labels before overlap testing
   label_text_size = 3.5,                       # readable label size
-  label_linewidth = 0.55,                      # visible leader lines
+  label_linewidth = 0.30,                      # thinner leader lines
   label_line_linetype = "solid",               # solid leaders for contrast
   label_text_colour = "category",              # category-colored label text
-  label_line_colour = "grey60",                # light-gray leader lines
+  label_line_colour = "grey75",                # lighter-gray leader lines
   inner_radius = 0.30,                          # center-hole size
-  label_anchor_radius = 1.08,                  # keep text outside the gene ring
+  label_anchor_radius = 1.04,                  # keep text close to the gene ring
+  label_lane_step = 0.012,                      # compact radial label layers
   label_line_length = 0.04,                    # short initial connector
   legend_position = "right"                    # reserve vertical room
 )
+
+p_circular_main <- p_circular_main +
+  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
 
 p_circular_main
 ```
@@ -62,12 +66,14 @@ p_circular_gc <- ggplasmid(
   name = "pSGNDM-5",                          # plot name
   layout = "circular",                        # circular map
   palette = "observable",                     # a different ggsci palette
-  max_labels = 32,                             # show more labels while staying readable
-  label_wrap_width = 15,                       # shorter label lines
+  max_labels = 48,                             # show about 50 labels
+  label_wrap_width = 18,                       # shorter label lines
   label_text_size = 3.5,                       # slightly smaller labels
   label_line_linetype = "dashed",              # dashed connectors
   label_text_colour = "category",              # category-colored label text
   label_line_colour = "category",              # category-colored leader lines
+  label_anchor_radius = 1.04,                  # keep text close to the gene ring
+  label_lane_step = 0.012,                      # compact radial label layers
   gc_skew_radius = 0.82,                        # move GC skew outward
   gc_skew_height = 0.14,                        # emphasize skew amplitude
   gc_content_radius = 0.70,                     # position GC content line
@@ -75,6 +81,9 @@ p_circular_gc <- ggplasmid(
   gc_content_linewidth = 0.45,                  # strengthen content line
   legend_position = "right"                    # keep the map vertically open
 )
+
+p_circular_gc <- p_circular_gc +
+  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
 
 p_circular_gc
 ```
@@ -85,11 +94,11 @@ p_circular_gc
 change the ring position and track amplitude without changing the sequence or
 feature coordinates.
 
-## Demo 3: compact map with an upper-left legend
+## Demo 3: map with an upper-left legend
 
 This version uses `npg`, a smaller center hole, black label text, and a
-legend placed in the upper-left corner of the plot. It is useful when the
-legend should stay close to the map without using a full side or bottom band.
+legend placed in the upper-left corner of the plot. It shows about 50 labels
+while keeping the legend close to the map.
 
 ```r
 p_circular_bottom <- ggplasmid(
@@ -97,13 +106,15 @@ p_circular_bottom <- ggplasmid(
   name = "pSGNDM-5",                          # plot name
   layout = "circular",                        # circular map
   palette = "npg",                            # a third palette
-  max_labels = 28,                             # fuller label layer
-  label_wrap_width = 14,                       # short wrapped labels
+  max_labels = 48,                             # show about 50 selected labels
+  label_wrap_width = 18,                       # short wrapped labels
   label_text_size = 3.3,                       # compact text
   label_linewidth = 0.45,                      # compact leader lines
   label_line_linetype = "dashed",              # dashed leader lines
   label_text_colour = "black",                 # fixed black label text
   label_line_colour = "grey70",                # light-gray leaders
+  label_anchor_radius = 1.04,                  # keep text close to the gene ring
+  label_lane_step = 0.012,                      # compact radial label layers
   inner_radius = 0.24,                          # smaller center hole
   gc_skew_radius = 0.82,                        # move skew outward
   gc_content_radius = 0.70,                     # move content outward
@@ -112,6 +123,9 @@ p_circular_bottom <- ggplasmid(
   legend_columns = 1,                           # vertical feature legend
   gc_legend_columns = 1                         # vertical GC legend
 )
+
+p_circular_bottom <- p_circular_bottom +
+  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
 
 p_circular_bottom
 ```
@@ -130,6 +144,8 @@ legend to the right when a bottom legend makes the map too tall.
 - `gc_content_linewidth` changes the visible GC-content line thickness.
 - `label_anchor_radius` sets the starting distance of outside labels.
 - `label_line_length` sets the radial connector length.
+- `label_lane_step` controls the spacing between successive outside label
+  layers; smaller values keep dense labels closer together.
 - `label_text_colour` accepts a fixed R color, `"category"`, or a column
   containing valid R colors.
 - `label_line_colour` accepts a fixed R color or a column containing valid R

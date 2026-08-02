@@ -31,7 +31,7 @@ different named `ggsci` palettes. The package does not require
 `ggplasmid_colors()` for palette selection; that helper only lets you inspect
 the built-in category names and colors.
 
-For example, this circular map uses the `lancet` palette, smaller labels, and
+For example, this circular map uses the `lancet` palette, about 50 labels, and
 a bottom legend:
 
 ```r
@@ -41,13 +41,15 @@ p_palette <- ggplasmid(
   layout = "circular",
   palette = "lancet",
   label_exclude_categories = "Other functions",
-  max_labels = 16,
-  label_wrap_width = 14,
+  max_labels = 48,
+  label_wrap_width = 18,
   label_text_size = 3.3,
   label_linewidth = 0.45,
   label_line_linetype = "dashed",
   label_text_colour = "black",
   label_line_colour = "grey70",
+  label_anchor_radius = 1.04,
+  label_lane_step = 0.012,
   inner_radius = 0.24,
   gc_skew_radius = 0.82,
   gc_content_radius = 0.70,
@@ -56,6 +58,9 @@ p_palette <- ggplasmid(
   legend_columns = 3,
   gc_legend_columns = 3
 )
+
+p_palette <- p_palette +
+  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
 
 p_palette
 ```
@@ -86,7 +91,7 @@ p_custom <- ggplasmid(
   name = "pSGNDM-5",
   layout = "circular",
   palette = "npg",
-  max_labels = 20,
+  max_labels = 48,
   label_text_size = 3.5,
   label_exclude_categories = "Other functions",
   gene_highlight = gene_highlight(
@@ -94,8 +99,13 @@ p_custom <- ggplasmid(
     "Replication" = "#377EB8",
     "Mobile element" = "#4DAF4A"
   ),
+  label_anchor_radius = 1.04,
+  label_lane_step = 0.012,
   legend_position = "right"
 )
+
+p_custom <- p_custom +
+  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
 
 p_custom
 ```
@@ -204,16 +214,21 @@ p_circular_gc <- ggplasmid(
   name = "pSGNDM-5",
   layout = "circular",
   palette = "d3",
-  max_labels = 20,
-  label_wrap_width = 15,
+  max_labels = 48,
+  label_wrap_width = 18,
   label_text_size = 3.5,
   gc_skew_radius = 0.82,
   gc_skew_height = 0.14,
   gc_content_radius = 0.70,
   gc_content_height = 0.06,
   gc_content_linewidth = 0.45,
+  label_anchor_radius = 1.04,
+  label_lane_step = 0.012,
   legend_position = "right"
 )
+
+p_circular_gc <- p_circular_gc +
+  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
 
 p_circular_gc
 ```
@@ -260,13 +275,15 @@ p_bottom_legend <- ggplasmid(
   layout = "circular",
   palette = "lancet",
   label_exclude_categories = "Other functions",
-  max_labels = 16,
-  label_wrap_width = 14,
+  max_labels = 48,
+  label_wrap_width = 18,
   label_text_size = 3.3,
   label_linewidth = 0.45,
   label_line_linetype = "dashed",
   label_text_colour = "black",
   label_line_colour = "grey70",
+  label_anchor_radius = 1.04,
+  label_lane_step = 0.012,
   inner_radius = 0.24,
   gc_skew_radius = 0.82,
   gc_content_radius = 0.70,
@@ -275,6 +292,9 @@ p_bottom_legend <- ggplasmid(
   legend_columns = 3,
   gc_legend_columns = 3
 )
+
+p_bottom_legend <- p_bottom_legend +
+  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
 
 p_bottom_legend
 ```

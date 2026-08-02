@@ -27,28 +27,33 @@ focuses on the label-specific controls used by those demos.
 These options affect labels, not the gene arrows:
 
 ```r
-# A compact circular label layer.
+# A fuller circular label layer.
 p_compact <- ggplasmid(
   annotation = annotation,
   name = "pSGNDM-5",
   layout = "circular",
   palette = "npg",
   label_exclude_categories = "Other functions",
-  max_labels = 12,
-  label_wrap_width = 13,
+  max_labels = 48,
+  label_wrap_width = 18,
   label_text_size = 3.0,
   label_linewidth = 0.45,
   label_line_linetype = "dashed",
   label_text_colour = "black",
   label_line_colour = "grey70",
+  label_anchor_radius = 1.04,
+  label_lane_step = 0.012,
   inner_radius = 0.30,
   legend_position = "right"
 )
 
+p_compact <- p_compact +
+  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
+
 p_compact
 ```
 
-![pSGNDM-5 compact circular label layer](images/pSGNDM-5-circular-label-compact.png)
+![pSGNDM-5 fuller circular label layer](images/pSGNDM-5-circular-label-compact.png)
 
 Change one control at a time to compare the result: use `max_labels = Inf` to
 show every eligible label, `label_pattern = "NDM|CTX|OXA|TEM|Tra|Rep"` to keep
@@ -81,6 +86,8 @@ Useful circular controls:
 - `label_text_size` changes the measured text size and visible label size.
 - `label_anchor_radius` sets the initial distance of the label from the ring.
 - `label_line_length` controls the radial connector length.
+- `label_lane_step` controls the spacing between successive outside label
+  layers.
 - `label_min_gap_deg` requires extra angular space between labels.
 - `max_labels` limits label count without hiding gene arrows.
 

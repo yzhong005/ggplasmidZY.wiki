@@ -51,18 +51,22 @@ p_circular <- ggplasmid(
   layout = "circular",                        # circular map
   palette = "igv",                            # ggsci palette
   label_exclude_categories = "Other functions", # hide these labels only
-  max_labels = 28,                             # show more selected labels
-  label_wrap_width = 15,                       # wrap long labels before testing overlap
+  max_labels = 48,                             # show about 50 selected labels
+  label_wrap_width = 18,                       # wrap long labels before testing overlap
   label_text_size = 3.5,                       # readable label size
   label_linewidth = 0.55,                      # thicker leader lines
   label_line_linetype = "dashed",              # dashed leader lines
   label_text_colour = "category",              # label text follows feature colors
   label_line_colour = "grey70",                # light-gray leader lines
-  label_anchor_radius = 1.12,                  # keep text outside the gene ring
+  label_anchor_radius = 1.04,                  # keep text close to the gene ring
+  label_lane_step = 0.012,                      # compact radial label layers
   label_line_length = 0.05,                    # short initial connector
   inner_radius = 0.30,                          # center-hole size
   legend_position = "right"                    # reserve height for the map
 )
+
+p_circular <- p_circular +
+  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
 
 p_circular
 ```
