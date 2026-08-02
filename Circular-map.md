@@ -19,7 +19,8 @@ annotation <- read_plasmid_annotation(
 This is a label-rich circular layout. It uses the `jco` palette, keeps labels
 outside the ring, colors label text by category, and uses solid light-gray
 leader lines. The legend is placed above the map in a compact five-column
-layout, and the arrows remain visible even when a category is excluded from
+layout with larger color keys. The sample ID is larger, dark gray, and set in
+a serif font; the arrows remain visible even when a category is excluded from
 the label layer.
 
 ```r
@@ -40,10 +41,27 @@ p_circular_main <- ggplasmid(
   label_anchor_radius = 1.04,                  # keep text close to the gene ring
   label_lane_step = 0.012,                      # compact radial label layers
   label_line_length = 0.04,                    # short initial connector
+  center_text_size = 5.6,                       # larger sample ID
+  center_text_colour = "grey30",                # dark-gray sample ID
+  font_family = "serif",                        # serif text throughout
   legend_position = "top",                     # place legends above the map
   legend_columns = 5,                           # compact feature legend
   gc_legend_columns = 3                         # compact GC legend
 )
+
+p_circular_main <- p_circular_main +
+  ggplot2::guides(
+    fill = ggplot2::guide_legend(
+      order = 2, ncol = 5, byrow = TRUE,
+      keyheight = grid::unit(0.46, "cm"),
+      keywidth = grid::unit(0.62, "cm")
+    ),
+    colour = ggplot2::guide_legend(
+      order = 1, ncol = 3, byrow = TRUE,
+      keyheight = grid::unit(0.46, "cm"),
+      keywidth = grid::unit(0.82, "cm")
+    )
+  )
 
 p_circular_main
 ```
@@ -57,8 +75,9 @@ The selected palette changes feature-arrow colors. `label_text_colour =
 ## Demo 2: category-colored dashed labels
 
 This version uses the `observable` palette, category-colored label text, and
-category-colored dashed leader lines. It also changes the radial positions and
-heights of the GC tracks while showing a fuller, controlled set of labels.
+category-colored dashed leader lines. It moves the GC-skew track outward and
+the GC-content track inward, then increases both track amplitudes so the
+difference is easy to see while showing a fuller, controlled set of labels.
 
 ```r
 p_circular_gc <- ggplasmid(
@@ -74,11 +93,11 @@ p_circular_gc <- ggplasmid(
   label_line_colour = "category",              # category-colored leader lines
   label_anchor_radius = 1.04,                  # keep text close to the gene ring
   label_lane_step = 0.012,                      # compact radial label layers
-  gc_skew_radius = 0.82,                        # move GC skew outward
-  gc_skew_height = 0.14,                        # emphasize skew amplitude
-  gc_content_radius = 0.70,                     # position GC content line
-  gc_content_height = 0.06,                     # show a clear content band
-  gc_content_linewidth = 0.45,                  # strengthen content line
+  gc_skew_radius = 0.93,                        # move GC skew farther outward
+  gc_skew_height = 0.24,                        # increase skew amplitude
+  gc_content_radius = 0.54,                     # move GC content inward
+  gc_content_height = 0.12,                     # increase content amplitude
+  gc_content_linewidth = 0.85,                  # strengthen content line
   legend_position = "right"                    # keep the map vertically open
 )
 
@@ -115,11 +134,15 @@ p_circular_bottom <- ggplasmid(
   inner_radius = 0.24,                          # smaller center hole
   gc_skew_radius = 0.82,                        # move skew outward
   gc_content_radius = 0.70,                     # move content outward
-  gc_content_linewidth = 0.45,                  # visible content line
+  gc_content_height = 0.11,                     # taller GC-content track
+  gc_content_linewidth = 0.80,                  # stronger content line
   legend_position = "left_top",                # top-left legend above the map
   legend_columns = 1,                           # one-column feature legend
   gc_legend_columns = 1                         # one-column GC legend
 )
+
+p_circular_bottom <- p_circular_bottom +
+  ggplot2::theme(legend.box.just = "right")
 
 p_circular_bottom
 ```
