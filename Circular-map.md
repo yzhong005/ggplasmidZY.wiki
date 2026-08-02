@@ -88,11 +88,11 @@ p_circular_gc
 change the ring position and track amplitude without changing the sequence or
 feature coordinates.
 
-## Demo 3: map with an external legend
+## Demo 3: map with an upper-left legend
 
 This version uses `npg`, a smaller center hole, black label text, and a
-legend placed to the right of the plot so it cannot cover the map. It shows
-about 50 labels while keeping the legend close to the map.
+legend anchored at the upper-left above the map so it cannot cover the ring.
+It shows about 50 labels while keeping the legend close to the map.
 
 ```r
 p_circular_bottom <- ggplasmid(
@@ -113,15 +113,18 @@ p_circular_bottom <- ggplasmid(
   gc_skew_radius = 0.82,                        # move skew outward
   gc_content_radius = 0.70,                     # move content outward
   gc_content_linewidth = 0.45,                  # visible content line
-  legend_position = "right",                   # keep the legend outside the map
+  legend_position = "top",                     # place the legend above the map
   legend_columns = 1,                           # vertical feature legend
   gc_legend_columns = 1                         # vertical GC legend
 )
 
+p_circular_bottom <- p_circular_bottom +
+  ggplot2::theme(legend.justification = "left")
+
 p_circular_bottom
 ```
 
-![pSGNDM-5 compact circular map with an external legend](images/pSGNDM-5-circular-npg-right.png)
+![pSGNDM-5 compact circular map with an upper-left legend](images/pSGNDM-5-circular-npg-top-left.png)
 
 The circular controls that most affect space are `inner_radius`,
 `label_anchor_radius`, `label_line_length`, and `legend_position`. Move the
