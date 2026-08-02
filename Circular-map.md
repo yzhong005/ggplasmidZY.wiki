@@ -42,9 +42,6 @@ p_circular_main <- ggplasmid(
   legend_position = "right"                    # reserve vertical room
 )
 
-p_circular_main <- p_circular_main +
-  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
-
 p_circular_main
 ```
 
@@ -81,9 +78,6 @@ p_circular_gc <- ggplasmid(
   gc_content_linewidth = 0.45,                  # strengthen content line
   legend_position = "right"                    # keep the map vertically open
 )
-
-p_circular_gc <- p_circular_gc +
-  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
 
 p_circular_gc
 ```
@@ -123,9 +117,6 @@ p_circular_bottom <- ggplasmid(
   legend_columns = 1,                           # vertical feature legend
   gc_legend_columns = 1                         # vertical GC legend
 )
-
-p_circular_bottom <- p_circular_bottom +
-  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
 
 p_circular_bottom
 ```
