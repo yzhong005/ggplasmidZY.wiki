@@ -65,9 +65,6 @@ p_circular <- ggplasmid(
   legend_position = "right"                    # reserve height for the map
 )
 
-p_circular <- p_circular +
-  ggplot2::theme(plot.margin = ggplot2::margin(120, 120, 120, 240))
-
 p_circular
 ```
 
