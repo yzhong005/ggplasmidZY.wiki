@@ -93,11 +93,11 @@ p_circular_gc <- ggplasmid(
   label_line_colour = "category",              # category-colored leader lines
   label_anchor_radius = 1.04,                  # keep text close to the gene ring
   label_lane_step = 0.012,                      # compact radial label layers
-  gc_skew_radius = 0.93,                        # move GC skew farther outward
-  gc_skew_height = 0.24,                        # increase skew amplitude
-  gc_content_radius = 0.54,                     # move GC content inward
-  gc_content_height = 0.12,                     # increase content amplitude
-  gc_content_linewidth = 0.85,                  # strengthen content line
+  gc_skew_radius = 0.88,                        # move GC skew outward
+  gc_skew_height = 0.18,                        # emphasize skew amplitude
+  gc_content_radius = 0.60,                     # move GC content inward
+  gc_content_height = 0.08,                     # moderate content amplitude
+  gc_content_linewidth = 0.60,                  # strengthen content line
   legend_position = "right"                    # keep the map vertically open
 )
 
@@ -134,15 +134,39 @@ p_circular_bottom <- ggplasmid(
   inner_radius = 0.24,                          # smaller center hole
   gc_skew_radius = 0.82,                        # move skew outward
   gc_content_radius = 0.70,                     # move content outward
-  gc_content_height = 0.11,                     # taller GC-content track
-  gc_content_linewidth = 0.80,                  # stronger content line
+  gc_content_height = 0.07,                     # balanced GC-content track
+  gc_content_linewidth = 0.55,                  # balanced content line
   legend_position = "left_top",                # top-left legend above the map
   legend_columns = 1,                           # one-column feature legend
   gc_legend_columns = 1                         # one-column GC legend
 )
 
-p_circular_bottom <- p_circular_bottom +
-  ggplot2::theme(legend.box.just = "right")
+align_legend_right <- function(plot) {
+  grob <- ggplot2::ggplotGrob(plot)
+  guide_index <- which(grob$layout$name == "guide-box-top")
+  guide_box <- grob$grobs[[guide_index[[1L]]]]
+  guide_ids <- which(vapply(guide_box$grobs, inherits, logical(1), "gtable"))
+  widths_cm <- vapply(
+    guide_ids,
+    function(i) grid::convertWidth(
+      sum(guide_box$grobs[[i]]$widths), "cm", valueOnly = TRUE
+    ),
+    numeric(1)
+  )
+  max_width <- max(widths_cm)
+  for (i in guide_ids) {
+    padding <- max_width - widths_cm[[which(guide_ids == i)]]
+    if (padding > 0) {
+      guide_box$grobs[[i]] <- gtable::gtable_add_cols(
+        guide_box$grobs[[i]], grid::unit(padding, "cm"), pos = 0
+      )
+    }
+  }
+  grob$grobs[[guide_index[[1L]]]] <- guide_box
+  grob
+}
+
+p_circular_bottom <- align_legend_right(p_circular_bottom)
 
 p_circular_bottom
 ```
@@ -152,6 +176,9 @@ p_circular_bottom
 The circular controls that most affect space are `inner_radius`,
 `label_anchor_radius`, `label_line_length`, and `legend_position`. Move the
 legend to the right when a bottom legend makes the map too tall.
+For a stacked upper-left legend, `align_legend_right()` only pads the narrower
+GC guide so its right edge matches the category legend; it does not change the
+map or label placement.
 
 ## Main circular controls
 
