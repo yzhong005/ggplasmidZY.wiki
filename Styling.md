@@ -71,8 +71,12 @@ The `ggsci` package must be installed for the named `ggsci` palettes. GC
 content and GC-skew colors remain fixed so those tracks keep their meaning.
 
 For legend layout, use `legend_position = "right"`, `"left"`, `"top"`, or
-`"bottom"` for an outside legend. Use `legend_position = "left_top"` when the
-legend should be anchored at the upper-left above the map without covering it.
+`"bottom"` for an outside legend. Corner positions are
+`"left_top"`, `"right_top"`, `"left_bottom"`, and `"right_bottom"`; these use
+one column by default and keep the legend outside the map. Top and bottom
+legends default to three feature columns and one GC legend row. Set
+`legend_columns` or `gc_legend_columns` explicitly when a different layout is
+desired.
 
 ## Category palettes
 

@@ -144,11 +144,16 @@ legend to the right when a bottom legend makes the map too tall.
   containing valid R colors.
 - `label_line_colour` accepts a fixed R color or a column containing valid R
   colors.
+- Side and corner legends default to one column. Top and bottom legends
+  default to three feature columns, while the GC legend uses three columns so
+  its three entries stay on one row. Set `legend_columns` or
+  `gc_legend_columns` explicitly to change this layout.
 - `legend_position = "right"` gives the map more vertical room;
   `legend_position = "bottom"` gives a compact wide layout;
   `legend_position = "top"` places the legends above the map; and
   `legend_position = "left_top"` anchors the legend at the upper-left above
-  the map.
+  the map. The other corner positions are `"right_top"`, `"left_bottom"`,
+  and `"right_bottom"`; they also keep the legend outside the map.
 
 For detailed label selection and manual movement, see [Label control](Label-control).
 For all supported palettes, GC-track styling, and output dimensions, see
