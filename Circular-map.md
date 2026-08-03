@@ -151,6 +151,7 @@ p_circular_bottom <- ggplasmid(
   gc_content_height = 0.07,                     # balanced GC-content track
   gc_content_linewidth = 0.55,                  # balanced content line
   legend_position = "left_top",                # legend inside upper-left corner
+  legend_text_size = 10,                        # enlarge the corner legend
   legend_columns = 1,                           # one-column feature legend
   gc_legend_columns = 1                         # one-column GC legend
 )
