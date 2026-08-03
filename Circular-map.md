@@ -20,8 +20,9 @@ This is a label-rich circular layout. It uses the `jco` palette, keeps labels
 outside the ring, colors label text by category, and uses solid light-gray
 leader lines. The legend is placed above the map in a compact five-column
 layout with larger color keys. The sample ID is larger, dark gray, and set in
-a serif font; the arrows remain visible even when a category is excluded from
-the label layer.
+a bold serif font, while the feature labels use bold sans-serif text and the
+legends use bold monospace text. The circular ruler labels are bold too. The
+arrows remain visible even when a category is excluded from the label layer.
 
 ```r
 p_circular_main <- ggplasmid(
@@ -43,7 +44,11 @@ p_circular_main <- ggplasmid(
   label_line_length = 0.04,                    # short initial connector
   center_text_size = 5.6,                       # larger sample ID
   center_text_colour = "grey30",                # dark-gray sample ID
-  font_family = "serif",                        # serif text throughout
+  font_family = "sans",                         # base and ruler font
+  label_font_family = "sans",                   # bold feature-label font
+  center_text_font_family = "serif",            # bold center-title font
+  legend_font_family = "mono",                  # bold legend font
+  ruler_fontface = "bold",                      # bold ruler labels
   legend_position = "top",                     # place legends above the map
   legend_columns = 5,                           # compact feature legend
   gc_legend_columns = 3                         # compact GC legend
