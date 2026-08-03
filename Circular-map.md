@@ -104,6 +104,7 @@ p_circular_gc <- ggplasmid(
   gc_content_radius = 0.67,                     # keep a gap to the ruler
   gc_content_height = 0.08,                     # moderate content amplitude
   gc_content_linewidth = 0.60,                  # strengthen content line
+  ruler_radius = 0.52,                          # smaller inner ruler ring
   ruler_text_size = 3.0,                         # larger ruler labels
   ruler_fontface = "bold",                      # bold ruler labels
   ruler_linewidth = 0.55,                        # stronger ruler border
@@ -175,6 +176,8 @@ than with the gene ring.
 - `gc_skew_radius` and `gc_content_radius` set the GC-track positions.
 - `gc_skew_height` and `gc_content_height` set track amplitude.
 - `gc_content_linewidth` changes the visible GC-content line thickness.
+- `ruler_radius` controls the radius of the inner ruler ring; smaller values
+  move the ruler closer to the center.
 - `label_anchor_radius` sets the starting distance of outside labels.
 - `label_line_length` sets the radial connector length.
 - `label_lane_step` controls the spacing between successive outside label
